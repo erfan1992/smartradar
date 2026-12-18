@@ -900,7 +900,7 @@
     },
     "LTCUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-18T19:20:00+00:00",
       "breakout_close": 41.37900161743164,
       "structure": {
@@ -954,11 +954,25 @@
           }
         ]
       },
-      "created_at": "2026-12-18T19:25:57.203765+00:00"
+      "created_at": "2026-12-18T19:25:57.203765+00:00",
+      "extreme_time": "2026-12-18T19:35:00+00:00",
+      "extreme_price": 41.345001220703125,
+      "line_points": [
+        {
+          "time": "2026-12-18T19:20:00+00:00",
+          "price": 41.37900161743164
+        },
+        {
+          "i": 1387,
+          "time": "2026-12-18T19:35:00+00:00",
+          "price": 41.345001220703125,
+          "label": "LL"
+        }
+      ]
     },
     "XAUUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-18T19:15:00+00:00",
       "breakout_close": 3669.60009765625,
       "structure": {
@@ -1012,11 +1026,25 @@
           }
         ]
       },
-      "created_at": "2026-12-18T19:35:41.924506+00:00"
+      "created_at": "2026-12-18T19:35:41.924506+00:00",
+      "extreme_time": "2026-12-18T19:25:00+00:00",
+      "extreme_price": 3665.60009765625,
+      "line_points": [
+        {
+          "time": "2026-12-18T19:15:00+00:00",
+          "price": 3669.60009765625
+        },
+        {
+          "i": 1277,
+          "time": "2026-12-18T19:25:00+00:00",
+          "price": 3665.60009765625,
+          "label": "LL"
+        }
+      ]
     },
     "XAGUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-18T19:20:00+00:00",
       "breakout_close": 42.95500183105469,
       "structure": {
@@ -1070,7 +1098,21 @@
           }
         ]
       },
-      "created_at": "2026-12-18T19:35:43.597468+00:00"
+      "created_at": "2026-12-18T19:35:43.597468+00:00",
+      "extreme_time": "2026-12-18T19:25:00+00:00",
+      "extreme_price": 42.935001373291016,
+      "line_points": [
+        {
+          "time": "2026-12-18T19:20:00+00:00",
+          "price": 42.95500183105469
+        },
+        {
+          "i": 1277,
+          "time": "2026-12-18T19:25:00+00:00",
+          "price": 42.935001373291016,
+          "label": "LL"
+        }
+      ]
     },
     "SPX500": {
       "direction": "LONG",
