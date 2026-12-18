@@ -1174,7 +1174,7 @@
     },
     "ETHUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-18T22:40:00+00:00",
       "breakout_close": 1522.550048828125,
       "structure": {
@@ -1235,7 +1235,21 @@
           "sup_low": 1303.25
         }
       },
-      "created_at": "2026-12-18T22:51:00.082878+00:00"
+      "created_at": "2026-12-18T22:51:00.082878+00:00",
+      "extreme_time": "2026-12-18T22:45:00+00:00",
+      "extreme_price": 1527.43994140625,
+      "line_points": [
+        {
+          "time": "2026-12-18T22:40:00+00:00",
+          "price": 1522.550048828125
+        },
+        {
+          "i": 1425,
+          "time": "2026-12-18T22:45:00+00:00",
+          "price": 1527.43994140625,
+          "label": "LH"
+        }
+      ]
     }
   },
   "trends": {
