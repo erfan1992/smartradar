@@ -30,7 +30,8 @@
           "price": 172.94000244140625
         }
       ],
-      "warning_sent": false
+      "warning_sent": true,
+      "warning_time": "2026-12-18T07:20:54.396286+00:00"
     }
   },
   "sent": {
