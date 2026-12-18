@@ -38,13 +38,7 @@ SYMBOLS = {
     "USDCAD": "CAD=X", "USDCHF": "CHF=X",
     "NZDUSD": "NZDUSD=X", "EURJPY": "EURJPY=X",
     "GBPJPY": "GBPJPY=X",
-    "US30": "^DJI", "NAS100": "^NDX", "SPX500": "^GSPC",
-    "GER40": "^GDAXI", "UK100": "^FTSE", "JP225": "^N225",
-    "BTCUSD": "BTC-USD", "ETHUSD": "ETH-USD",
-    "SOLUSD": "SOL-USD", "BNBUSD": "BNB-USD",
-    "XRPUSD": "XRP-USD", "ADAUSD": "ADA-USD",
-    "DOGEUSD": "DOGE-USD", "LTCUSD": "LTC-USD",
-    "GRAMUSD": "GRAM-USD",
+ 
 }
 
 logging.basicConfig(
