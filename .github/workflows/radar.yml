@@ -2,7 +2,7 @@ name: Smart Radar
 
 on:
   schedule:
-    - cron: "*/58 * * *"
+    - cron: "*/8 * * *"
   workflow_dispatch:
 
 permissions:
