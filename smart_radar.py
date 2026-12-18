@@ -26,7 +26,7 @@ STATE_FILE = ROOT / "state.json"
 CHART_DIR = ROOT / "charts"
 CHART_DIR.mkdir(exist_ok=True)
 
-INTERVAL = "5m"
+INTERVAL = "1m"
 PERIOD = "5d"
 MIN_BARS = 100
 
