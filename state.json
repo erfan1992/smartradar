@@ -522,7 +522,7 @@
     },
     "USDJPY": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-18T11:20:00+00:00",
       "breakout_close": 161.48699951171875,
       "structure": {
@@ -576,7 +576,21 @@
           }
         ]
       },
-      "created_at": "2026-12-18T11:25:46.160248+00:00"
+      "created_at": "2026-12-18T11:25:46.160248+00:00",
+      "extreme_time": "2026-12-18T11:25:00+00:00",
+      "extreme_price": 161.5070037841797,
+      "line_points": [
+        {
+          "time": "2026-12-18T11:20:00+00:00",
+          "price": 161.48699951171875
+        },
+        {
+          "i": 1289,
+          "time": "2026-12-18T11:25:00+00:00",
+          "price": 161.5070037841797,
+          "label": "LH"
+        }
+      ]
     },
     "GBPJPY": {
       "direction": "LONG",
