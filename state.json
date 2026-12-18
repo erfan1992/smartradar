@@ -784,7 +784,7 @@
     },
     "LTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-18T20:55:00+00:00",
       "breakout_close": 41.946998596191406,
       "structure": {
@@ -838,7 +838,21 @@
           }
         ]
       },
-      "created_at": "2026-12-18T21:06:31.091238+00:00"
+      "created_at": "2026-12-18T21:06:31.091238+00:00",
+      "extreme_time": "2026-12-18T22:20:00+00:00",
+      "extreme_price": 42.45000076293945,
+      "line_points": [
+        {
+          "time": "2026-12-18T20:55:00+00:00",
+          "price": 41.946998596191406
+        },
+        {
+          "i": 1420,
+          "time": "2026-12-18T22:20:00+00:00",
+          "price": 42.45000076293945,
+          "label": "HH"
+        }
+      ]
     },
     "ETHUSD": {
       "direction": "LONG",
