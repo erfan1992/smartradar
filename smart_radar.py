@@ -150,6 +150,17 @@ def line_slope_atr(p1, p2, atr):
         return 0.0
     return (float(p2["price"]) - float(p1["price"])) / dt_hours / max(atr, 1e-9)
 
+def trendline_value_at(points, when):
+    if not points or len(points) < 2:
+        return None
+    p1, p2 = points[-2], points[-1]
+    t1, t2 = parse_time(p1["time"]), parse_time(p2["time"])
+    t = parse_time(when)
+    if t1 is None or t2 is None or t is None or t2 == t1:
+        return None
+    slope = (float(p2["price"]) - float(p1["price"])) / (t2 - t1).total_seconds()
+    return float(p2["price"]) + slope * (t - t2).total_seconds()
+
 def classify_pattern(highs, lows, atr):
     if len(highs) < 3 or len(lows) < 3:
         return None
@@ -198,24 +209,57 @@ def detect_structure(df, highs, lows):
 def find_new_breakout(df, structure):
     if not structure:
         return None
-    last = df.iloc[-1]
     atr = structure["atr"]
     buffer = BREAKOUT_BUFFER_ATR * atr
-    close = float(last["Close"])
-    if close > structure["resistance"] + buffer:
-        return {
-            "direction": "LONG", "phase": "WAIT_HIGHER_HIGH",
-            "breakout_time": df.index[-1].isoformat(),
-            "breakout_close": close,
-            "structure": structure, "created_at": iso_now()
-        }
-    if close < structure["support"] - buffer:
-        return {
-            "direction": "SHORT", "phase": "WAIT_LOWER_LOW",
-            "breakout_time": df.index[-1].isoformat(),
-            "breakout_close": close,
-            "structure": structure, "created_at": iso_now()
-        }
+    res_points = structure.get("res_points", [])
+    sup_points = structure.get("sup_points", [])
+    res_level = structure["res_high"]
+    sup_level = structure["sup_low"]
+
+    check_bars = min(PIVOT_RIGHT + 1, len(df) - 1)
+    for offset in range(check_bars - 1, -1, -1):
+        idx = len(df) - 1 - offset
+        if idx < 1:
+            continue
+        when = df.index[idx]
+        prev_when = df.index[idx - 1]
+        close = float(df["Close"].iloc[idx])
+        prev_close = float(df["Close"].iloc[idx - 1])
+
+        dr_now = trendline_value_at(res_points, when)
+        dr_prev = trendline_value_at(res_points, prev_when)
+        ds_now = trendline_value_at(sup_points, when)
+        ds_prev = trendline_value_at(sup_points, prev_when)
+
+        long_break = False
+        if dr_now is not None and dr_prev is not None:
+            if close > dr_now + buffer and prev_close <= dr_prev + buffer:
+                long_break = True
+        if close > res_level + buffer and prev_close <= res_level + buffer:
+            long_break = True
+
+        if long_break:
+            return {
+                "direction": "LONG", "phase": "WAIT_HIGHER_HIGH",
+                "breakout_time": when.isoformat(),
+                "breakout_close": close,
+                "structure": structure, "created_at": iso_now()
+            }
+
+        short_break = False
+        if ds_now is not None and ds_prev is not None:
+            if close < ds_now - buffer and prev_close >= ds_prev - buffer:
+                short_break = True
+        if close < sup_level - buffer and prev_close >= sup_level - buffer:
+            short_break = True
+
+        if short_break:
+            return {
+                "direction": "SHORT", "phase": "WAIT_LOWER_LOW",
+                "breakout_time": when.isoformat(),
+                "breakout_close": close,
+                "structure": structure, "created_at": iso_now()
+            }
     return None
 
 def get_pivots_after(pivots, timestamp):
@@ -300,7 +344,7 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         if 0 <= idx < len(data):
             tx = mdates.date2num(data.index[idx].to_pydatetime())
             ty = float(data["Low"].iloc[idx]) if is_buy else float(data["High"].iloc[idx])
-            ax.scatter([tx], [ty], s=110, marker="*", color="#ffd700",
+            ax.scatter([tx], [ty], s=220, marker="*", color="#ffd700",
                        edgecolors="#ffffff", linewidths=0.8, zorder=10)
             ax.annotate(f"Breakout {direction}", (tx, ty),
                         xytext=(10, 18 if is_buy else -26),
