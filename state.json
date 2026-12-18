@@ -1,5 +1,20 @@
 {
-  "setups": {},
+  "setups": {
+    "USDCHF": {
+      "direction": "SHORT",
+      "phase": "WAIT_LOWER_LOW",
+      "breakout_time": "2026-12-18T05:20:00+00:00",
+      "breakout_close": 0.8659600019454956,
+      "structure": {
+        "kind": "TRIANGLE",
+        "resistance": 0.8666766683260599,
+        "support": 0.8660833438237509,
+        "atr": 0.00022214225360325405,
+        "formed_at": "2026-12-18T05:20:00+00:00"
+      },
+      "created_at": "2026-12-18T05:25:48.700753+00:00"
+    }
+  },
   "trends": {},
   "sent": {}
 }
