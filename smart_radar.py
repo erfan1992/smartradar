@@ -27,8 +27,8 @@ STATE_FILE = BASE_DIR / "state.json"
 CHART_DIR = BASE_DIR / "charts"
 CHART_DIR.mkdir(exist_ok=True)
 
-INTERVAL = "1m"
-PERIOD = "7d"
+INTERVAL = "5m"
+PERIOD = "5d"
 
 MIN_BARS = 100
 CANDLE_COUNT = 250
