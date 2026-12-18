@@ -176,7 +176,7 @@
     },
     "GRAMUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-18T11:00:00+00:00",
       "breakout_close": 0.7429602742195129,
       "structure": {
@@ -230,7 +230,21 @@
           }
         ]
       },
-      "created_at": "2026-12-18T11:10:52.435952+00:00"
+      "created_at": "2026-12-18T11:10:52.435952+00:00",
+      "extreme_time": "2026-12-18T11:45:00+00:00",
+      "extreme_price": 0.7368066906929016,
+      "line_points": [
+        {
+          "time": "2026-12-18T11:00:00+00:00",
+          "price": 0.7429602742195129
+        },
+        {
+          "i": 1293,
+          "time": "2026-12-18T11:45:00+00:00",
+          "price": 0.7368066906929016,
+          "label": "LL"
+        }
+      ]
     },
     "GBPJPY": {
       "direction": "LONG",
