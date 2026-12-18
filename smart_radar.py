@@ -344,7 +344,7 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         if 0 <= idx < len(data):
             tx = mdates.date2num(data.index[idx].to_pydatetime())
             ty = float(data["Low"].iloc[idx]) if is_buy else float(data["High"].iloc[idx])
-            ax.scatter([tx], [ty], s=220, marker="*", color="#ffd700",
+            ax.scatter([tx], [ty], s=50, marker="*", color="#ffd700",
                        edgecolors="#ffffff", linewidths=0.8, zorder=10)
             ax.annotate(f"Breakout {direction}", (tx, ty),
                         xytext=(10, 18 if is_buy else -26),
