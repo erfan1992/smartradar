@@ -1,34 +1,5 @@
 {
-  "setups": {
-    "USDCHF": {
-      "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
-      "breakout_time": "2026-12-18T05:20:00+00:00",
-      "breakout_close": 0.8659600019454956,
-      "structure": {
-        "kind": "TRIANGLE",
-        "resistance": 0.8666766683260599,
-        "support": 0.8660833438237509,
-        "atr": 0.00022214225360325405,
-        "formed_at": "2026-12-18T05:20:00+00:00"
-      },
-      "created_at": "2026-12-18T05:25:48.700753+00:00"
-    },
-    "NZDUSD": {
-      "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
-      "breakout_time": "2026-12-18T05:40:00+00:00",
-      "breakout_close": 0.5362793207168579,
-      "structure": {
-        "kind": "TRIANGLE",
-        "resistance": 0.5360684593518575,
-        "support": 0.535417914390564,
-        "atr": 0.00010871035712105887,
-        "formed_at": "2026-12-18T05:40:00+00:00"
-      },
-      "created_at": "2026-12-18T05:45:48.495844+00:00"
-    }
-  },
+  "setups": {},
   "trends": {},
   "sent": {}
 }
