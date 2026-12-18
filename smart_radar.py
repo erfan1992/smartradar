@@ -338,7 +338,7 @@ def valid_dynamic_points(points, direction):
     price1 = float(p1["price"])
     price2 = float(p2["price"])
 
-    if direction in ("LONG", "BUY")
+    if direction in ("LONG", "BUY"):
         return price2 > price1
 
     if direction == "SHORT":
