@@ -130,7 +130,6 @@ def confirmed_pivots(df):
         if l[i] <= np.min(l[i-PIVOT_LEFT:i+PIVOT_RIGHT+1]) and \
            np.sum(l[i] == l[i-PIVOT_LEFT:i+PIVOT_RIGHT+1]) == 1:
             lows.append({"i": i, "time": df.index[i].isoformat(), "price": float(l[i]), "label": "LL"})
-    # برچسب‌گذاری LH/HL بر اساس مقایسه با پیوت قبلی
     for idx in range(1, len(highs)):
         highs[idx]["label"] = "HH" if highs[idx]["price"] > highs[idx-1]["price"] else "LH"
     for idx in range(1, len(lows)):
@@ -159,13 +158,10 @@ def classify_pattern(highs, lows, atr):
     dr_slope = line_slope_atr(hs[-2], hs[-1], atr)
     ds_slope = line_slope_atr(ls[-2], ls[-1], atr)
     limit = RANGE_SLOPE_ATR_LIMIT
-    # Uptrend: هر دو خط شیب مثبت و DS بالاتر از DR قبلی
     if dr_slope > limit * 0.1 and ds_slope > limit * 0.1 and lvals[-1] > lvals[0]:
         return "Uptrend"
-    # Downtrend: هر دو خط شیب منفی و DR پایین‌تر از DS قبلی
     if dr_slope < -limit * 0.1 and ds_slope < -limit * 0.1 and hvals[-1] < hvals[0]:
         return "Downtrend"
-    # Sideways: شیب‌ها نزدیک صفر یا واگرا/همگرا
     h_flat = (np.max(hvals) - np.min(hvals)) <= limit * atr
     l_flat = (np.max(lvals) - np.min(lvals)) <= limit * atr
     if h_flat and l_flat:
@@ -241,7 +237,6 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         height = max(abs(row["Close"] - row["Open"]), 1e-8)
         ax.add_patch(Rectangle((xi-width/2, lower), width, height,
                                facecolor=color, edgecolor=color, linewidth=0.6))
-    # باکس‌های S1 و R1
     if structure:
         x0, x1 = x[0], x[-1]
         ax.add_patch(Rectangle((x0, structure["sup_low"]), x1-x0,
@@ -254,8 +249,6 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
                 color="#00d39a", fontsize=8, va="bottom", ha="left")
         ax.text(x1, structure["res_high"], f"R1\n{structure['res_low']:.4f}\n{structure['res_high']:.4f}",
                 color="#ff5364", fontsize=8, va="top", ha="left")
-    # خطوط DR و DS (چین‌دار)
-    if structure:
         for pts, col, lbl in [(structure["res_points"], "#ff5364", "DR"),
                               (structure["sup_points"], "#00d39a", "DS")]:
             if len(pts) >= 2:
@@ -266,7 +259,6 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
                     tx = mdates.date2num(parse_time(p["time"]).to_pydatetime())
                     ax.annotate(p["label"], (tx, p["price"]), xytext=(0, 6),
                                 textcoords="offset points", color=col, fontsize=8, ha="center")
-    # خط روند داینامیک ثبت‌شده
     if len(trend_points) >= 2:
         p1, p2 = trend_points[-2], trend_points[-1]
         t1, t2 = parse_time(p1["time"]), parse_time(p2["time"])
@@ -279,7 +271,6 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
             ax.plot(x, ys[1] + slope*(x-xs[1]),
                     color="#00e676" if direction == "BUY" else "#ff5252",
                     linewidth=1.5, alpha=0.85)
-    # ستاره زرد نقطه شکست
     st = parse_time(signal_time)
     if st is not None:
         idx = data.index.get_indexer([st], method="nearest")[0]
@@ -291,7 +282,6 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
             ax.annotate(f"Breakout {direction}", (tx, ty),
                         xytext=(10, 18 if direction == "BUY" else -26),
                         textcoords="offset points", color="#ffd700", fontsize=9, weight="bold")
-    # خط قیمت لحظه شکست
     ax.axhline(float(data["Close"].iloc[-1]), color="#ffffff", linestyle=":", linewidth=1.0, alpha=0.8)
     ax.text(x[-1], float(data["Close"].iloc[-1]), f" {float(data['Close'].iloc[-1]):.4f}",
             color="white", fontsize=9, va="center", ha="left", bbox=dict(facecolor="#1e2a38", edgecolor="none"))
@@ -333,6 +323,23 @@ def send_text(token, chat_id, message):
     if not result.get("ok"):
         raise RuntimeError(f"Telegram sendMessage failed: {result}")
 
+def send_breakout_alert(symbol, direction, df, breakout_time, structure, token, chat_id, state):
+    key = f"BREAKOUT_{symbol}_{direction}_{breakout_time}"
+    if key in state["sent"]:
+        return False
+    kind = structure["kind"] if structure else "Unknown"
+    price = float(df["Close"].iloc[-1])
+    msg = (f"⚡ SMART RADAR | آلارم فوری شکست\n"
+           f"نماد: {symbol}\n"
+           f"الگو: {kind}\n"
+           f"جهت شکست: {direction}\n"
+           f"قیمت شکست: {price:.4f}\n"
+           f"زمان: {breakout_time}\n"
+           f"منتظر تأیید ساختار بعدی باشید.")
+    send_text(token, chat_id, msg)
+    state["sent"][key] = iso_now()
+    return True
+
 def send_signal(symbol, direction, df, signal_time, trend_points, structure, token, chat_id, state):
     key = f"{symbol}_{direction}_{signal_time}"
     if key in state["sent"]:
@@ -340,11 +347,11 @@ def send_signal(symbol, direction, df, signal_time, trend_points, structure, tok
         return False
     image_path = build_chart(symbol, df, direction, signal_time, trend_points, structure)
     kind = structure["kind"] if structure else "Unknown"
-    caption = (f"🚨 SMART RADAR BREAKOUT\n"
-               f"Symbol: {symbol}\n"
-               f"Pattern: {kind}\n"
-               f"Direction: {direction}\n"
-               f"Breakout: {signal_time}")
+    caption = (f"🚨 SMART RADAR | سیگنال تأییدشده\n"
+               f"نماد: {symbol}\n"
+               f"الگو: {kind}\n"
+               f"جهت: {direction}\n"
+               f"زمان تأیید: {signal_time}")
     send_photo(token, chat_id, image_path, caption)
     state["sent"][key] = iso_now()
     return True
@@ -474,6 +481,8 @@ def scan_one(symbol, ticker, state, token, chat_id):
     structure = detect_structure(df, highs, lows)
     new_setup = find_new_breakout(df, structure)
     if new_setup:
+        send_breakout_alert(symbol, new_setup["direction"], df,
+                            new_setup["breakout_time"], structure, token, chat_id, state)
         state["setups"][symbol] = new_setup
         logging.info("%s %s breakout detected (%s); waiting for confirmation",
                      symbol, new_setup["direction"], structure["kind"])
