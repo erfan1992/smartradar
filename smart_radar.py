@@ -259,29 +259,32 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
                     tx = mdates.date2num(parse_time(p["time"]).to_pydatetime())
                     ax.annotate(p["label"], (tx, p["price"]), xytext=(0, 6),
                                 textcoords="offset points", color=col, fontsize=8, ha="center")
+
+    is_buy = direction in ("BUY", "LONG")
+    line_color = "#00e676" if is_buy else "#ff5252"
+
     if len(trend_points) >= 2:
         p1, p2 = trend_points[-2], trend_points[-1]
         t1, t2 = parse_time(p1["time"]), parse_time(p2["time"])
         if t1 is not None and t2 is not None and t2 != t1:
             xs = mdates.date2num([t1.to_pydatetime(), t2.to_pydatetime()])
             ys = [float(p1["price"]), float(p2["price"])]
-            ax.plot(xs, ys, color="#00e676" if direction == "BUY" else "#ff5252",
-                    linewidth=2.0, linestyle="-")
+            ax.plot(xs, ys, color=line_color, linewidth=2.0, linestyle="-")
             slope = (ys[1]-ys[0])/(xs[1]-xs[0])
-            ax.plot(x, ys[1] + slope*(x-xs[1]),
-                    color="#00e676" if direction == "BUY" else "#ff5252",
-                    linewidth=1.5, alpha=0.85)
+            ax.plot(x, ys[1] + slope*(x-xs[1]), color=line_color, linewidth=1.5, alpha=0.85)
+
     st = parse_time(signal_time)
     if st is not None:
         idx = data.index.get_indexer([st], method="nearest")[0]
         if 0 <= idx < len(data):
             tx = mdates.date2num(data.index[idx].to_pydatetime())
-            ty = float(data["Low"].iloc[idx]) if direction == "BUY" else float(data["High"].iloc[idx])
+            ty = float(data["Low"].iloc[idx]) if is_buy else float(data["High"].iloc[idx])
             ax.scatter([tx], [ty], s=220, marker="*", color="#ffd700",
                        edgecolors="#ffffff", linewidths=0.8, zorder=10)
             ax.annotate(f"Breakout {direction}", (tx, ty),
-                        xytext=(10, 18 if direction == "BUY" else -26),
+                        xytext=(10, 18 if is_buy else -26),
                         textcoords="offset points", color="#ffd700", fontsize=9, weight="bold")
+
     ax.axhline(float(data["Close"].iloc[-1]), color="#ffffff", linestyle=":", linewidth=1.0, alpha=0.8)
     ax.text(x[-1], float(data["Close"].iloc[-1]), f" {float(data['Close'].iloc[-1]):.4f}",
             color="white", fontsize=9, va="center", ha="left", bbox=dict(facecolor="#1e2a38", edgecolor="none"))
@@ -329,14 +332,23 @@ def send_breakout_alert(symbol, direction, df, breakout_time, structure, token, 
         return False
     kind = structure["kind"] if structure else "Unknown"
     price = float(df["Close"].iloc[-1])
-    msg = (f"⚡ SMART RADAR | آلارم فوری شکست\n"
-           f"نماد: {symbol}\n"
-           f"الگو: {kind}\n"
-           f"جهت شکست: {direction}\n"
-           f"قیمت شکست: {price:.4f}\n"
-           f"زمان: {breakout_time}\n"
-           f"منتظر تأیید ساختار بعدی باشید.")
-    send_text(token, chat_id, msg)
+    # خط شکسته‌شده به‌عنوان خط روند موقت روی نمودار
+    if structure:
+        if direction == "LONG":
+            trend_points = structure.get("res_points", [])[-2:]
+        else:
+            trend_points = structure.get("sup_points", [])[-2:]
+    else:
+        trend_points = []
+    image_path = build_chart(symbol, df, direction, breakout_time, trend_points, structure)
+    caption = (f"⚡ SMART RADAR | آلارم فوری شکست\n"
+               f"نماد: {symbol}\n"
+               f"الگو: {kind}\n"
+               f"جهت شکست: {direction}\n"
+               f"قیمت شکست: {price:.4f}\n"
+               f"زمان: {breakout_time}\n"
+               f"منتظر تأیید ساختار بعدی باشید.")
+    send_photo(token, chat_id, image_path, caption)
     state["sent"][key] = iso_now()
     return True
 
