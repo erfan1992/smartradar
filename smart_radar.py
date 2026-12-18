@@ -30,6 +30,7 @@ BREAKOUT_BUFFER_ATR = 0.08
 RANGE_SLOPE_ATR_LIMIT = 0.50
 MAX_SETUP_AGE_HOURS = 36
 MAX_TREND_AGE_HOURS = 72
+EXTEND_BARS = 5
 
 SYMBOLS = {
     "XAUUSD": "GC=F", "XAGUSD": "SI=F",
@@ -229,6 +230,10 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
     ax.set_facecolor("#07111d")
     x = mdates.date2num(data.index.to_pydatetime())
     width = (x[1] - x[0]) * 0.62 if len(x) > 1 else 0.002
+
+    bar_step = (x[-1] - x[-2]) if len(x) > 1 else 0.002
+    extend = EXTEND_BARS * bar_step
+
     for xi, (_, row) in zip(x, data.iterrows()):
         up = row["Close"] >= row["Open"]
         color = "#00d39a" if up else "#ff5364"
@@ -237,6 +242,7 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         height = max(abs(row["Close"] - row["Open"]), 1e-8)
         ax.add_patch(Rectangle((xi-width/2, lower), width, height,
                                facecolor=color, edgecolor=color, linewidth=0.6))
+
     if structure:
         x0, x1 = x[0], x[-1]
         ax.add_patch(Rectangle((x0, structure["sup_low"]), x1-x0,
@@ -252,9 +258,20 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         for pts, col, lbl in [(structure["res_points"], "#ff5364", "DR"),
                               (structure["sup_points"], "#00d39a", "DS")]:
             if len(pts) >= 2:
-                xs = mdates.date2num([parse_time(p["time"]).to_pydatetime() for p in pts[-2:]])
-                ys = [p["price"] for p in pts[-2:]]
-                ax.plot(xs, ys, color=col, linewidth=1.5, linestyle="--", label=lbl)
+                p1, p2 = pts[-2], pts[-1]
+                t1, t2 = parse_time(p1["time"]), parse_time(p2["time"])
+                if t1 is None or t2 is None or t2 == t1:
+                    continue
+                x1d = mdates.date2num(t1.to_pydatetime())
+                x2d = mdates.date2num(t2.to_pydatetime())
+                y1, y2 = float(p1["price"]), float(p2["price"])
+                slope = (y2 - y1) / (x2d - x1d)
+                xa = x1d - extend
+                xb = x2d + extend
+                ya = y1 + slope * (xa - x1d)
+                yb = y1 + slope * (xb - x1d)
+                ax.plot([xa, xb], [ya, yb], color=col, linewidth=1.5,
+                        linestyle="--", label=lbl)
                 for p in pts[-3:]:
                     tx = mdates.date2num(parse_time(p["time"]).to_pydatetime())
                     ax.annotate(p["label"], (tx, p["price"]), xytext=(0, 6),
@@ -267,11 +284,15 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         p1, p2 = trend_points[-2], trend_points[-1]
         t1, t2 = parse_time(p1["time"]), parse_time(p2["time"])
         if t1 is not None and t2 is not None and t2 != t1:
-            xs = mdates.date2num([t1.to_pydatetime(), t2.to_pydatetime()])
-            ys = [float(p1["price"]), float(p2["price"])]
-            ax.plot(xs, ys, color=line_color, linewidth=2.0, linestyle="-")
-            slope = (ys[1]-ys[0])/(xs[1]-xs[0])
-            ax.plot(x, ys[1] + slope*(x-xs[1]), color=line_color, linewidth=1.5, alpha=0.85)
+            x1d = mdates.date2num(t1.to_pydatetime())
+            x2d = mdates.date2num(t2.to_pydatetime())
+            y1, y2 = float(p1["price"]), float(p2["price"])
+            slope = (y2 - y1) / (x2d - x1d)
+            xa = x1d - extend
+            xb = x2d + extend
+            ya = y1 + slope * (xa - x1d)
+            yb = y1 + slope * (xb - x1d)
+            ax.plot([xa, xb], [ya, yb], color=line_color, linewidth=2.0, linestyle="-")
 
     st = parse_time(signal_time)
     if st is not None:
@@ -332,7 +353,6 @@ def send_breakout_alert(symbol, direction, df, breakout_time, structure, token, 
         return False
     kind = structure["kind"] if structure else "Unknown"
     price = float(df["Close"].iloc[-1])
-    # خط شکسته‌شده به‌عنوان خط روند موقت روی نمودار
     if structure:
         if direction == "LONG":
             trend_points = structure.get("res_points", [])[-2:]
