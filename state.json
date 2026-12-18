@@ -74,7 +74,11 @@
       "last_warning_key": null
     },
     "USDCHF": {
-      "setup": null,
+      "setup": {
+        "direction": "LONG",
+        "level": 0.8667500019073486,
+        "time": "2026-12-18T08:30:00+00:00"
+      },
       "trend": null,
       "last_signal_key": null,
       "last_warning_key": null
