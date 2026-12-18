@@ -37,5 +37,61 @@
   "sent": {
     "USDCHF|SELL|2026-12-18T05:55:00+00:00|2026-12-18T06:40:00+00:00": "2026-12-18T07:00:59.700912+00:00",
     "EURJPY|BUY|2026-12-18T06:50:00+00:00|2026-12-18T07:02:00+00:00": "2026-12-18T07:19:34.200819+00:00"
+  },
+  "symbols": {
+    "EURUSD": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "GBPUSD": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "USDJPY": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "AUDUSD": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "USDCAD": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "USDCHF": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "NZDUSD": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "EURJPY": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    },
+    "GBPJPY": {
+      "setup": null,
+      "trend": null,
+      "last_signal_key": null,
+      "last_warning_key": null
+    }
   }
 }
