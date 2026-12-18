@@ -52,7 +52,11 @@
       "last_warning_key": null
     },
     "USDJPY": {
-      "setup": null,
+      "setup": {
+        "direction": "LONG",
+        "level": 161.31100463867188,
+        "time": "2026-12-18T08:20:00+00:00"
+      },
       "trend": null,
       "last_signal_key": null,
       "last_warning_key": null
