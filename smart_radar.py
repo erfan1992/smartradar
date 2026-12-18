@@ -20,17 +20,37 @@ STATE_FILE = ROOT / "state.json"
 CHART_DIR = ROOT / "charts"
 CHART_DIR.mkdir(exist_ok=True)
 
+# ===== تایم‌فریم اصلی نمودار و خطوط روند (همان 5 دقیقه) =====
 INTERVAL = "5m"
 PERIOD = "5d"
+
+# ===== تایم‌فریم فقط برای باکس سبز (S1) و قرمز (R1) =====
+# گزینه‌ها: "1h" یا "4h"
+SR_TIMEFRAME = "4h"
+
 MIN_BARS = 100
 PIVOT_LEFT = 2
 PIVOT_RIGHT = 2
 ATR_PERIOD = 14
-BREAKOUT_BUFFER_ATR = 0.08
+BREAKOUT_BUFFER_ATR = 0.12
 RANGE_SLOPE_ATR_LIMIT = 0.50
 MAX_SETUP_AGE_HOURS = 36
 MAX_TREND_AGE_HOURS = 72
 EXTEND_BARS = 5
+
+# تنظیمات دانلود تایم‌فریم باکس‌ها
+if SR_TIMEFRAME == "1h":
+    SR_INTERVAL = "1h"
+    SR_PERIOD = "60d"
+    SR_RESAMPLE = None
+elif SR_TIMEFRAME == "4h":
+    SR_INTERVAL = "1h"
+    SR_PERIOD = "1y"
+    SR_RESAMPLE = "4h"
+else:
+    SR_INTERVAL = INTERVAL
+    SR_PERIOD = PERIOD
+    SR_RESAMPLE = None
 
 SYMBOLS = {
     "XAUUSD": "GC=F", "XAGUSD": "SI=F",
@@ -109,6 +129,48 @@ def fetch_data(ticker):
         logging.warning("Download failed %s: %s", ticker, exc)
         return None
 
+def fetch_htf_sr(ticker):
+    """محاسبه باکس S1/R1 از تایم‌فریم بالاتر"""
+    try:
+        df = yf.download(ticker, period=SR_PERIOD, interval=SR_INTERVAL,
+                         auto_adjust=False, progress=False, threads=False)
+        if df is None or df.empty:
+            return None
+        if isinstance(df.columns, pd.MultiIndex):
+            df.columns = df.columns.get_level_values(0)
+        required = ["Open", "High", "Low", "Close", "Volume"]
+        if not all(c in df.columns for c in required):
+            return None
+        df = df[required].copy().dropna(subset=["Open", "High", "Low", "Close"])
+        df.index = pd.to_datetime(df.index, utc=True)
+        df = df[~df.index.duplicated(keep="last")].sort_index()
+        if len(df) > 1:
+            df = df.iloc[:-1].copy()
+        if SR_RESAMPLE:
+            df = df.resample(SR_RESAMPLE, label="left", closed="left").agg({
+                "Open": "first", "High": "max", "Low": "min",
+                "Close": "last", "Volume": "sum"
+            }).dropna(subset=["Open", "High", "Low", "Close"])
+            if len(df) > 1:
+                df = df.iloc[:-1].copy()
+        if len(df) < 30:
+            return None
+        df = add_indicators(df)
+        highs, lows = confirmed_pivots(df, left=2, right=2)
+        if len(highs) < 3 or len(lows) < 3:
+            return None
+        hs, ls = highs[-3:], lows[-3:]
+        return {
+            "timeframe": SR_TIMEFRAME,
+            "res_high": float(np.max([p["price"] for p in hs])),
+            "res_low": float(np.min([p["price"] for p in hs])),
+            "sup_high": float(np.max([p["price"] for p in ls])),
+            "sup_low": float(np.min([p["price"] for p in ls])),
+        }
+    except Exception as exc:
+        logging.warning("HTF SR failed %s: %s", ticker, exc)
+        return None
+
 def add_indicators(df):
     out = df.copy()
     prev_close = out["Close"].shift(1)
@@ -120,16 +182,16 @@ def add_indicators(df):
     out["ATR"] = tr.rolling(ATR_PERIOD).mean()
     return out
 
-def confirmed_pivots(df):
+def confirmed_pivots(df, left=PIVOT_LEFT, right=PIVOT_RIGHT):
     highs, lows = [], []
     h = df["High"].to_numpy(dtype=float)
     l = df["Low"].to_numpy(dtype=float)
-    for i in range(PIVOT_LEFT, len(df) - PIVOT_RIGHT):
-        if h[i] >= np.max(h[i-PIVOT_LEFT:i+PIVOT_RIGHT+1]) and \
-           np.sum(h[i] == h[i-PIVOT_LEFT:i+PIVOT_RIGHT+1]) == 1:
+    for i in range(left, len(df) - right):
+        if h[i] >= np.max(h[i-left:i+right+1]) and \
+           np.sum(h[i] == h[i-left:i+right+1]) == 1:
             highs.append({"i": i, "time": df.index[i].isoformat(), "price": float(h[i]), "label": "HH"})
-        if l[i] <= np.min(l[i-PIVOT_LEFT:i+PIVOT_RIGHT+1]) and \
-           np.sum(l[i] == l[i-PIVOT_LEFT:i+PIVOT_RIGHT+1]) == 1:
+        if l[i] <= np.min(l[i-left:i+right+1]) and \
+           np.sum(l[i] == l[i-left:i+right+1]) == 1:
             lows.append({"i": i, "time": df.index[i].isoformat(), "price": float(l[i]), "label": "LL"})
     for idx in range(1, len(highs)):
         highs[idx]["label"] = "HH" if highs[idx]["price"] > highs[idx-1]["price"] else "LH"
@@ -182,7 +244,7 @@ def classify_pattern(highs, lows, atr):
         return "Sideways"
     return "Sideways"
 
-def detect_structure(df, highs, lows):
+def detect_structure(df, highs, lows, htf_sr=None):
     if len(highs) < 3 or len(lows) < 3:
         return None
     atr = float(df["ATR"].iloc[-1])
@@ -204,6 +266,7 @@ def detect_structure(df, highs, lows):
         "formed_at": df.index[-1].isoformat(),
         "res_points": hs,
         "sup_points": ls,
+        "htf_sr": htf_sr,
     }
 
 def find_new_breakout(df, structure):
@@ -213,8 +276,13 @@ def find_new_breakout(df, structure):
     buffer = BREAKOUT_BUFFER_ATR * atr
     res_points = structure.get("res_points", [])
     sup_points = structure.get("sup_points", [])
-    res_level = structure["res_high"]
-    sup_level = structure["sup_low"]
+    htf_sr = structure.get("htf_sr")
+    if htf_sr:
+        res_level = htf_sr["res_high"]
+        sup_level = htf_sr["sup_low"]
+    else:
+        res_level = structure["res_high"]
+        sup_level = structure["sup_low"]
 
     check_bars = min(PIVOT_RIGHT + 1, len(df) - 1)
     for offset in range(check_bars - 1, -1, -1):
@@ -289,15 +357,17 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
 
     if structure:
         x0, x1 = x[0], x[-1]
-        ax.add_patch(Rectangle((x0, structure["sup_low"]), x1-x0,
-                               structure["sup_high"]-structure["sup_low"],
+        sr = structure.get("htf_sr") or structure
+        tf_label = f" ({structure['htf_sr']['timeframe']})" if structure.get("htf_sr") else ""
+        ax.add_patch(Rectangle((x0, sr["sup_low"]), x1-x0,
+                               sr["sup_high"]-sr["sup_low"],
                                facecolor="#00d39a", alpha=0.12, edgecolor="#00d39a", linewidth=0.8))
-        ax.add_patch(Rectangle((x0, structure["res_low"]), x1-x0,
-                               structure["res_high"]-structure["res_low"],
+        ax.add_patch(Rectangle((x0, sr["res_low"]), x1-x0,
+                               sr["res_high"]-sr["res_low"],
                                facecolor="#ff5364", alpha=0.12, edgecolor="#ff5364", linewidth=0.8))
-        ax.text(x1, structure["sup_high"], f"S1\n{structure['sup_low']:.4f}\n{structure['sup_high']:.4f}",
+        ax.text(x1, sr["sup_high"], f"S1{tf_label}\n{sr['sup_low']:.4f}\n{sr['sup_high']:.4f}",
                 color="#00d39a", fontsize=8, va="bottom", ha="left")
-        ax.text(x1, structure["res_high"], f"R1\n{structure['res_low']:.4f}\n{structure['res_high']:.4f}",
+        ax.text(x1, sr["res_high"], f"R1{tf_label}\n{sr['res_low']:.4f}\n{sr['res_high']:.4f}",
                 color="#ff5364", fontsize=8, va="top", ha="left")
         for pts, col, lbl in [(structure["res_points"], "#ff5364", "DR"),
                               (structure["sup_points"], "#00d39a", "DS")]:
@@ -344,7 +414,7 @@ def build_chart(symbol, df, direction, signal_time, trend_points, structure):
         if 0 <= idx < len(data):
             tx = mdates.date2num(data.index[idx].to_pydatetime())
             ty = float(data["Low"].iloc[idx]) if is_buy else float(data["High"].iloc[idx])
-            ax.scatter([tx], [ty], s=50, marker="*", color="#ffd700",
+            ax.scatter([tx], [ty], s=220, marker="*", color="#ffd700",
                        edgecolors="#ffffff", linewidths=0.8, zorder=10)
             ax.annotate(f"Breakout {direction}", (tx, ty),
                         xytext=(10, 18 if is_buy else -26),
@@ -397,13 +467,7 @@ def send_breakout_alert(symbol, direction, df, breakout_time, structure, token, 
         return False
     kind = structure["kind"] if structure else "Unknown"
     price = float(df["Close"].iloc[-1])
-    if structure:
-        if direction == "LONG":
-            trend_points = structure.get("res_points", [])[-2:]
-        else:
-            trend_points = structure.get("sup_points", [])[-2:]
-    else:
-        trend_points = []
+    trend_points = []
     image_path = build_chart(symbol, df, direction, breakout_time, trend_points, structure)
     caption = (f"⚡ SMART RADAR | آلارم فوری شکست\n"
                f"نماد: {symbol}\n"
@@ -411,6 +475,7 @@ def send_breakout_alert(symbol, direction, df, breakout_time, structure, token, 
                f"جهت شکست: {direction}\n"
                f"قیمت شکست: {price:.4f}\n"
                f"زمان: {breakout_time}\n"
+               f"نواحی S/R از تایم‌فریم: {SR_TIMEFRAME}\n"
                f"منتظر تأیید ساختار بعدی باشید.")
     send_photo(token, chat_id, image_path, caption)
     state["sent"][key] = iso_now()
@@ -427,7 +492,8 @@ def send_signal(symbol, direction, df, signal_time, trend_points, structure, tok
                f"نماد: {symbol}\n"
                f"الگو: {kind}\n"
                f"جهت: {direction}\n"
-               f"زمان تأیید: {signal_time}")
+               f"زمان تأیید: {signal_time}\n"
+               f"نواحی S/R از تایم‌فریم: {SR_TIMEFRAME}")
     send_photo(token, chat_id, image_path, caption)
     state["sent"][key] = iso_now()
     return True
@@ -449,7 +515,7 @@ def check_dynamic_warning(symbol, df, trend, token, chat_id, state):
     atr = float(df["ATR"].iloc[-1])
     if not np.isfinite(atr) or atr <= 0:
         return
-    broken = close < value - 0.08 * atr if trend["direction"] == "LONG" else close > value + 0.08 * atr
+    broken = close < value - BREAKOUT_BUFFER_ATR * atr if trend["direction"] == "LONG" else close > value + BREAKOUT_BUFFER_ATR * atr
     if broken:
         side = "صعودی" if trend["direction"] == "LONG" else "نزولی"
         send_text(token, chat_id,
@@ -473,6 +539,7 @@ def scan_one(symbol, ticker, state, token, chat_id):
         return
     df = add_indicators(df)
     highs, lows = confirmed_pivots(df)
+    htf_sr = fetch_htf_sr(ticker)
 
     trend = state["trends"].get(symbol)
     if trend:
@@ -483,7 +550,7 @@ def scan_one(symbol, ticker, state, token, chat_id):
             state["trends"].pop(symbol, None)
             trend = None
         elif trend and trend.get("status") == "WARNING":
-            structure = detect_structure(df, highs, lows)
+            structure = detect_structure(df, highs, lows, htf_sr)
             fresh = find_new_breakout(df, structure)
             if fresh and fresh["direction"] != trend["direction"]:
                 state["trends"].pop(symbol, None)
@@ -554,7 +621,7 @@ def scan_one(symbol, ticker, state, token, chat_id):
         state["setups"][symbol] = setup
         return
 
-    structure = detect_structure(df, highs, lows)
+    structure = detect_structure(df, highs, lows, htf_sr)
     new_setup = find_new_breakout(df, structure)
     if new_setup:
         send_breakout_alert(symbol, new_setup["direction"], df,
