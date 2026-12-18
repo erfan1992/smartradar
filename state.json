@@ -2028,30 +2028,6 @@
       ],
       "warning_sent": false
     },
-    "ADAUSD": {
-      "direction": "LONG",
-      "status": "ACTIVE",
-      "created_at": "2026-12-18T16:25:59.682502+00:00",
-      "line_points": [
-        {
-          "time": "2026-12-18T15:10:00+00:00",
-          "price": 0.12720000743865967
-        },
-        {
-          "i": 1336,
-          "time": "2026-12-18T15:20:00+00:00",
-          "price": 0.12807999551296234,
-          "label": "LH"
-        },
-        {
-          "i": 1345,
-          "time": "2026-12-18T16:05:00+00:00",
-          "price": 0.12845000624656677,
-          "label": "HL"
-        }
-      ],
-      "warning_sent": false
-    },
     "LTCUSD": {
       "direction": "SHORT",
       "status": "ACTIVE",
