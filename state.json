@@ -1390,7 +1390,7 @@
     },
     "LTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-19T06:25:00+00:00",
       "breakout_close": 42.930999755859375,
       "structure": {
@@ -1451,7 +1451,21 @@
           "sup_low": 38.40599822998047
         }
       },
-      "created_at": "2026-12-19T06:31:09.779571+00:00"
+      "created_at": "2026-12-19T06:31:09.779571+00:00",
+      "extreme_time": "2026-12-19T06:55:00+00:00",
+      "extreme_price": 43.46799850463867,
+      "line_points": [
+        {
+          "time": "2026-12-19T06:25:00+00:00",
+          "price": 42.930999755859375
+        },
+        {
+          "i": 1235,
+          "time": "2026-12-19T06:55:00+00:00",
+          "price": 43.46799850463867,
+          "label": "HH"
+        }
+      ]
     },
     "BNBUSD": {
       "direction": "LONG",
