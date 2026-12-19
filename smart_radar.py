@@ -21,8 +21,8 @@ CHART_DIR = ROOT / "charts"
 CHART_DIR.mkdir(exist_ok=True)
 
 # ===== تایم‌فریم اصلی نمودار و خطوط روند (همان 5 دقیقه) =====
-INTERVAL = "5m"
-PERIOD = "5d"
+INTERVAL = "15m"
+PERIOD = "1mo"
 
 # ===== تایم‌فریم فقط برای باکس سبز (S1) و قرمز (R1) =====
 # گزینه‌ها: "1h" یا "4h"
