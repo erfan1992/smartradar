@@ -1446,7 +1446,7 @@
     },
     "XRPUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-20T05:30:00+00:00",
       "breakout_close": 0.7803999781608582,
       "structure": {
@@ -1507,7 +1507,21 @@
           "sup_low": 0.7148000001907349
         }
       },
-      "created_at": "2026-12-20T06:26:01.613552+00:00"
+      "created_at": "2026-12-20T06:26:01.613552+00:00",
+      "extreme_time": "2026-12-20T06:45:00+00:00",
+      "extreme_price": 0.7836999893188477,
+      "line_points": [
+        {
+          "time": "2026-12-20T05:30:00+00:00",
+          "price": 0.7803999781608582
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T06:45:00+00:00",
+          "price": 0.7836999893188477,
+          "label": "HH"
+        }
+      ]
     }
   },
   "trends": {
