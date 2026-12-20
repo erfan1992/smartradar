@@ -1388,7 +1388,7 @@
     },
     "DOGEUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-20T13:00:00+00:00",
       "breakout_close": 0.05079999938607216,
       "structure": {
@@ -1449,7 +1449,21 @@
           "sup_low": 0.045249998569488525
         }
       },
-      "created_at": "2026-12-20T13:16:06.088899+00:00"
+      "created_at": "2026-12-20T13:16:06.088899+00:00",
+      "extreme_time": "2026-12-20T13:15:00+00:00",
+      "extreme_price": 0.05112000182271004,
+      "line_points": [
+        {
+          "time": "2026-12-20T13:00:00+00:00",
+          "price": 0.05079999938607216
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T13:15:00+00:00",
+          "price": 0.05112000182271004,
+          "label": "HH"
+        }
+      ]
     },
     "LTCUSD": {
       "direction": "LONG",
