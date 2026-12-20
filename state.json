@@ -1130,7 +1130,7 @@
     },
     "GRAMUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-20T07:15:00+00:00",
       "breakout_close": 0.7625831365585327,
       "structure": {
@@ -1191,7 +1191,21 @@
           "sup_low": 0.7355983853340149
         }
       },
-      "created_at": "2026-12-20T07:35:59.311354+00:00"
+      "created_at": "2026-12-20T07:35:59.311354+00:00",
+      "extreme_time": "2026-12-20T07:45:00+00:00",
+      "extreme_price": 0.7647777795791626,
+      "line_points": [
+        {
+          "time": "2026-12-20T07:15:00+00:00",
+          "price": 0.7625831365585327
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T07:45:00+00:00",
+          "price": 0.7647777795791626,
+          "label": "HH"
+        }
+      ]
     },
     "LTCUSD": {
       "direction": "SHORT",
