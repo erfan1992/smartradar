@@ -1021,7 +1021,7 @@
     },
     "SOLUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-20T14:30:00+00:00",
       "breakout_close": 60.06999969482422,
       "structure": {
@@ -1082,11 +1082,25 @@
           "sup_low": 52.93000030517578
         }
       },
-      "created_at": "2026-12-20T14:55:59.491443+00:00"
+      "created_at": "2026-12-20T14:55:59.491443+00:00",
+      "extreme_time": "2026-12-20T14:45:00+00:00",
+      "extreme_price": 59.650001525878906,
+      "line_points": [
+        {
+          "time": "2026-12-20T14:30:00+00:00",
+          "price": 60.06999969482422
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T14:45:00+00:00",
+          "price": 59.650001525878906,
+          "label": "LL"
+        }
+      ]
     },
     "DOGEUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-20T14:00:00+00:00",
       "breakout_close": 0.049959998577833176,
       "structure": {
@@ -1147,7 +1161,21 @@
           "sup_low": 0.045249998569488525
         }
       },
-      "created_at": "2026-12-20T14:56:05.616058+00:00"
+      "created_at": "2026-12-20T14:56:05.616058+00:00",
+      "extreme_time": "2026-12-20T14:45:00+00:00",
+      "extreme_price": 0.04873000085353851,
+      "line_points": [
+        {
+          "time": "2026-12-20T14:00:00+00:00",
+          "price": 0.049959998577833176
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T14:45:00+00:00",
+          "price": 0.04873000085353851,
+          "label": "LL"
+        }
+      ]
     }
   },
   "trends": {
