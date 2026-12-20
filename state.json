@@ -942,7 +942,7 @@
     },
     "ETHUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-20T11:15:00+00:00",
       "breakout_close": 1548.52001953125,
       "structure": {
@@ -1003,7 +1003,21 @@
           "sup_low": 1303.0
         }
       },
-      "created_at": "2026-12-20T11:31:05.511084+00:00"
+      "created_at": "2026-12-20T11:31:05.511084+00:00",
+      "extreme_time": "2026-12-20T13:00:00+00:00",
+      "extreme_price": 1578.9599609375,
+      "line_points": [
+        {
+          "time": "2026-12-20T11:15:00+00:00",
+          "price": 1548.52001953125
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T13:00:00+00:00",
+          "price": 1578.9599609375,
+          "label": "HH"
+        }
+      ]
     },
     "ADAUSD": {
       "direction": "LONG",
@@ -1230,7 +1244,7 @@
     },
     "BTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-20T12:15:00+00:00",
       "breakout_close": 46516.4609375,
       "structure": {
@@ -1291,7 +1305,21 @@
           "sup_low": 42485.359375
         }
       },
-      "created_at": "2026-12-20T12:55:53.022245+00:00"
+      "created_at": "2026-12-20T12:55:53.022245+00:00",
+      "extreme_time": "2026-12-20T13:00:00+00:00",
+      "extreme_price": 47314.98046875,
+      "line_points": [
+        {
+          "time": "2026-12-20T12:15:00+00:00",
+          "price": 46516.4609375
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-20T13:00:00+00:00",
+          "price": 47314.98046875,
+          "label": "HH"
+        }
+      ]
     },
     "XRPUSD": {
       "direction": "LONG",
