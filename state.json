@@ -443,7 +443,7 @@
     },
     "XAUUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T02:00:00+00:00",
       "breakout_close": 3680.60009765625,
       "structure": {
@@ -504,7 +504,21 @@
           "sup_low": 3632.699951171875
         }
       },
-      "created_at": "2026-12-21T02:25:39.432511+00:00"
+      "created_at": "2026-12-21T02:25:39.432511+00:00",
+      "extreme_time": "2026-12-21T03:15:00+00:00",
+      "extreme_price": 3661.60009765625,
+      "line_points": [
+        {
+          "time": "2026-12-21T02:00:00+00:00",
+          "price": 3680.60009765625
+        },
+        {
+          "i": 1711,
+          "time": "2026-12-21T03:15:00+00:00",
+          "price": 3661.60009765625,
+          "label": "LL"
+        }
+      ]
     },
     "GBPUSD": {
       "direction": "SHORT",
