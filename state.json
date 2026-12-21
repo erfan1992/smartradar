@@ -1293,7 +1293,7 @@
     },
     "AUDUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T22:00:00+00:00",
       "breakout_close": 0.6491398811340332,
       "structure": {
@@ -1354,7 +1354,21 @@
           "sup_low": 0.6377550959587097
         }
       },
-      "created_at": "2026-12-21T22:20:49.090314+00:00"
+      "created_at": "2026-12-21T22:20:49.090314+00:00",
+      "extreme_time": "2026-12-21T22:15:00+00:00",
+      "extreme_price": 0.6490556597709656,
+      "line_points": [
+        {
+          "time": "2026-12-21T22:00:00+00:00",
+          "price": 0.6491398811340332
+        },
+        {
+          "i": 1994,
+          "time": "2026-12-21T22:15:00+00:00",
+          "price": 0.6490556597709656,
+          "label": "HL"
+        }
+      ]
     },
     "ETHUSD": {
       "direction": "LONG",
