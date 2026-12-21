@@ -536,7 +536,7 @@
     },
     "EURUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-21T17:45:00+00:00",
       "breakout_close": 1.0703200101852417,
       "structure": {
@@ -597,7 +597,21 @@
           "sup_low": 1.0665528774261475
         }
       },
-      "created_at": "2026-12-21T18:06:03.448706+00:00"
+      "created_at": "2026-12-21T18:06:03.448706+00:00",
+      "extreme_time": "2026-12-21T22:30:00+00:00",
+      "extreme_price": 1.0713521242141724,
+      "line_points": [
+        {
+          "time": "2026-12-21T17:45:00+00:00",
+          "price": 1.0703200101852417
+        },
+        {
+          "i": 1986,
+          "time": "2026-12-21T22:30:00+00:00",
+          "price": 1.0713521242141724,
+          "label": "HH"
+        }
+      ]
     },
     "USDCHF": {
       "direction": "SHORT",
