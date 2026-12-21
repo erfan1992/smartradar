@@ -666,7 +666,7 @@
     },
     "GRAMUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T12:00:00+00:00",
       "breakout_close": 0.7406013011932373,
       "structure": {
@@ -727,7 +727,21 @@
           "sup_low": 0.7423165440559387
         }
       },
-      "created_at": "2026-12-21T12:26:04.699891+00:00"
+      "created_at": "2026-12-21T12:26:04.699891+00:00",
+      "extreme_time": "2026-12-21T13:45:00+00:00",
+      "extreme_price": 0.7293784618377686,
+      "line_points": [
+        {
+          "time": "2026-12-21T12:00:00+00:00",
+          "price": 0.7406013011932373
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-21T13:45:00+00:00",
+          "price": 0.7293784618377686,
+          "label": "LL"
+        }
+      ]
     },
     "DOGEUSD": {
       "direction": "LONG",
@@ -875,7 +889,7 @@
     },
     "ETHUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T12:30:00+00:00",
       "breakout_close": 1490.050048828125,
       "structure": {
@@ -936,7 +950,21 @@
           "sup_low": 1413.25
         }
       },
-      "created_at": "2026-12-21T12:55:54.134634+00:00"
+      "created_at": "2026-12-21T12:55:54.134634+00:00",
+      "extreme_time": "2026-12-21T13:45:00+00:00",
+      "extreme_price": 1479.1099853515625,
+      "line_points": [
+        {
+          "time": "2026-12-21T12:30:00+00:00",
+          "price": 1490.050048828125
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-21T13:45:00+00:00",
+          "price": 1479.1099853515625,
+          "label": "LL"
+        }
+      ]
     },
     "USDCHF": {
       "direction": "LONG",
