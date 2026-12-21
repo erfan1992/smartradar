@@ -954,7 +954,7 @@
     },
     "GRAMUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T10:00:00+00:00",
       "breakout_close": 0.7397727370262146,
       "structure": {
@@ -1015,7 +1015,21 @@
           "sup_low": 0.7408995628356934
         }
       },
-      "created_at": "2026-12-21T10:21:03.767955+00:00"
+      "created_at": "2026-12-21T10:21:03.767955+00:00",
+      "extreme_time": "2026-12-21T10:15:00+00:00",
+      "extreme_price": 0.7392720580101013,
+      "line_points": [
+        {
+          "time": "2026-12-21T10:00:00+00:00",
+          "price": 0.7397727370262146
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-21T10:15:00+00:00",
+          "price": 0.7392720580101013,
+          "label": "LL"
+        }
+      ]
     },
     "AUDUSD": {
       "direction": "LONG",
@@ -1779,30 +1793,6 @@
           "time": "2026-12-21T08:45:00+00:00",
           "price": 440.6700134277344,
           "label": "LL"
-        }
-      ],
-      "warning_sent": false
-    },
-    "GRAMUSD": {
-      "direction": "SHORT",
-      "status": "ACTIVE",
-      "created_at": "2026-12-21T09:51:06.931458+00:00",
-      "line_points": [
-        {
-          "time": "2026-12-21T05:15:00+00:00",
-          "price": 0.754963219165802
-        },
-        {
-          "i": 2877,
-          "time": "2026-12-21T06:15:00+00:00",
-          "price": 0.7533848881721497,
-          "label": "LL"
-        },
-        {
-          "i": 2877,
-          "time": "2026-12-21T09:00:00+00:00",
-          "price": 0.7470608949661255,
-          "label": "LH"
         }
       ],
       "warning_sent": false
