@@ -708,7 +708,7 @@
     },
     "NAS100": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T14:30:00+00:00",
       "breakout_close": 27837.70703125,
       "structure": {
@@ -769,11 +769,25 @@
           "sup_low": 25728.20703125
         }
       },
-      "created_at": "2026-12-21T14:46:16.461977+00:00"
+      "created_at": "2026-12-21T14:46:16.461977+00:00",
+      "extreme_time": "2026-12-21T15:00:00+00:00",
+      "extreme_price": 27685.685546875,
+      "line_points": [
+        {
+          "time": "2026-12-21T14:30:00+00:00",
+          "price": 27837.70703125
+        },
+        {
+          "i": 484,
+          "time": "2026-12-21T15:00:00+00:00",
+          "price": 27685.685546875,
+          "label": "LL"
+        }
+      ]
     },
     "SPX500": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T14:30:00+00:00",
       "breakout_close": 7335.72021484375,
       "structure": {
@@ -834,7 +848,21 @@
           "sup_low": 6885.91015625
         }
       },
-      "created_at": "2026-12-21T14:46:18.417680+00:00"
+      "created_at": "2026-12-21T14:46:18.417680+00:00",
+      "extreme_time": "2026-12-21T15:00:00+00:00",
+      "extreme_price": 7320.83984375,
+      "line_points": [
+        {
+          "time": "2026-12-21T14:30:00+00:00",
+          "price": 7335.72021484375
+        },
+        {
+          "i": 484,
+          "time": "2026-12-21T15:00:00+00:00",
+          "price": 7320.83984375,
+          "label": "HL"
+        }
+      ]
     },
     "ETHUSD": {
       "direction": "SHORT",
