@@ -801,7 +801,7 @@
     },
     "XAUUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T13:45:00+00:00",
       "breakout_close": 3644.89990234375,
       "structure": {
@@ -862,7 +862,21 @@
           "sup_low": 3632.699951171875
         }
       },
-      "created_at": "2026-12-21T14:10:47.936040+00:00"
+      "created_at": "2026-12-21T14:10:47.936040+00:00",
+      "extreme_time": "2026-12-21T14:30:00+00:00",
+      "extreme_price": 3629.39990234375,
+      "line_points": [
+        {
+          "time": "2026-12-21T13:45:00+00:00",
+          "price": 3644.89990234375
+        },
+        {
+          "i": 1756,
+          "time": "2026-12-21T14:30:00+00:00",
+          "price": 3629.39990234375,
+          "label": "LL"
+        }
+      ]
     },
     "ADAUSD": {
       "direction": "SHORT",
