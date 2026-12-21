@@ -573,7 +573,7 @@
     },
     "NZDUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T02:15:00+00:00",
       "breakout_close": 0.5365670323371887,
       "structure": {
@@ -634,7 +634,21 @@
           "sup_low": 0.5307292342185974
         }
       },
-      "created_at": "2026-12-21T02:31:05.214147+00:00"
+      "created_at": "2026-12-21T02:31:05.214147+00:00",
+      "extreme_time": "2026-12-21T03:00:00+00:00",
+      "extreme_price": 0.5357908010482788,
+      "line_points": [
+        {
+          "time": "2026-12-21T02:15:00+00:00",
+          "price": 0.5365670323371887
+        },
+        {
+          "i": 1915,
+          "time": "2026-12-21T03:00:00+00:00",
+          "price": 0.5357908010482788,
+          "label": "LL"
+        }
+      ]
     },
     "EURUSD": {
       "direction": "SHORT",
