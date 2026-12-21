@@ -838,7 +838,7 @@
     },
     "GBPJPY": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-21T10:00:00+00:00",
       "breakout_close": 206.48399353027344,
       "structure": {
@@ -899,7 +899,21 @@
           "sup_low": 205.41700744628906
         }
       },
-      "created_at": "2026-12-21T10:16:04.380245+00:00"
+      "created_at": "2026-12-21T10:16:04.380245+00:00",
+      "extreme_time": "2026-12-21T10:45:00+00:00",
+      "extreme_price": 206.6269989013672,
+      "line_points": [
+        {
+          "time": "2026-12-21T10:00:00+00:00",
+          "price": 206.48399353027344
+        },
+        {
+          "i": 1939,
+          "time": "2026-12-21T10:45:00+00:00",
+          "price": 206.6269989013672,
+          "label": "HH"
+        }
+      ]
     },
     "SOLUSD": {
       "direction": "LONG",
@@ -1047,7 +1061,7 @@
     },
     "AUDUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-21T10:15:00+00:00",
       "breakout_close": 0.6487187743186951,
       "structure": {
@@ -1108,7 +1122,21 @@
           "sup_low": 0.6377550959587097
         }
       },
-      "created_at": "2026-12-21T10:31:09.260287+00:00"
+      "created_at": "2026-12-21T10:31:09.260287+00:00",
+      "extreme_time": "2026-12-21T10:45:00+00:00",
+      "extreme_price": 0.6491820216178894,
+      "line_points": [
+        {
+          "time": "2026-12-21T10:15:00+00:00",
+          "price": 0.6487187743186951
+        },
+        {
+          "i": 1948,
+          "time": "2026-12-21T10:45:00+00:00",
+          "price": 0.6491820216178894,
+          "label": "HH"
+        }
+      ]
     },
     "EURJPY": {
       "direction": "LONG",
