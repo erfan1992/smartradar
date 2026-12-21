@@ -768,7 +768,7 @@
     },
     "AUDUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-21T04:45:00+00:00",
       "breakout_close": 0.6475845575332642,
       "structure": {
@@ -829,7 +829,21 @@
           "sup_low": 0.6377550959587097
         }
       },
-      "created_at": "2026-12-21T05:01:10.341126+00:00"
+      "created_at": "2026-12-21T05:01:10.341126+00:00",
+      "extreme_time": "2026-12-21T05:30:00+00:00",
+      "extreme_price": 0.6473329663276672,
+      "line_points": [
+        {
+          "time": "2026-12-21T04:45:00+00:00",
+          "price": 0.6475845575332642
+        },
+        {
+          "i": 1927,
+          "time": "2026-12-21T05:30:00+00:00",
+          "price": 0.6473329663276672,
+          "label": "LL"
+        }
+      ]
     },
     "GRAMUSD": {
       "direction": "SHORT",
