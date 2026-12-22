@@ -982,7 +982,7 @@
     },
     "ETHUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-22T02:15:00+00:00",
       "breakout_close": 1493.800048828125,
       "structure": {
@@ -1043,11 +1043,25 @@
           "sup_low": 1413.25
         }
       },
-      "created_at": "2026-12-22T02:31:05.099499+00:00"
+      "created_at": "2026-12-22T02:31:05.099499+00:00",
+      "extreme_time": "2026-12-22T03:00:00+00:00",
+      "extreme_price": 1512.8900146484375,
+      "line_points": [
+        {
+          "time": "2026-12-22T02:15:00+00:00",
+          "price": 1493.800048828125
+        },
+        {
+          "i": 2874,
+          "time": "2026-12-22T03:00:00+00:00",
+          "price": 1512.8900146484375,
+          "label": "HH"
+        }
+      ]
     },
     "SOLUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-22T02:15:00+00:00",
       "breakout_close": 57.7400016784668,
       "structure": {
@@ -1108,7 +1122,21 @@
           "sup_low": 54.61000061035156
         }
       },
-      "created_at": "2026-12-22T02:36:04.514878+00:00"
+      "created_at": "2026-12-22T02:36:04.514878+00:00",
+      "extreme_time": "2026-12-22T03:00:00+00:00",
+      "extreme_price": 58.25,
+      "line_points": [
+        {
+          "time": "2026-12-22T02:15:00+00:00",
+          "price": 57.7400016784668
+        },
+        {
+          "i": 2874,
+          "time": "2026-12-22T03:00:00+00:00",
+          "price": 58.25,
+          "label": "HH"
+        }
+      ]
     },
     "GRAMUSD": {
       "direction": "LONG",
@@ -1177,7 +1205,7 @@
     },
     "XRPUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-22T02:30:00+00:00",
       "breakout_close": 0.7552000284194946,
       "structure": {
@@ -1238,7 +1266,21 @@
           "sup_low": 0.7148000001907349
         }
       },
-      "created_at": "2026-12-22T02:46:20.124275+00:00"
+      "created_at": "2026-12-22T02:46:20.124275+00:00",
+      "extreme_time": "2026-12-22T03:00:00+00:00",
+      "extreme_price": 0.7576000094413757,
+      "line_points": [
+        {
+          "time": "2026-12-22T02:30:00+00:00",
+          "price": 0.7552000284194946
+        },
+        {
+          "i": 2874,
+          "time": "2026-12-22T03:00:00+00:00",
+          "price": 0.7576000094413757,
+          "label": "HH"
+        }
+      ]
     },
     "ADAUSD": {
       "direction": "LONG",
