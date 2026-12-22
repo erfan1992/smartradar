@@ -745,7 +745,7 @@
     },
     "XAGUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-22T17:00:00+00:00",
       "breakout_close": 41.39500045776367,
       "structure": {
@@ -806,7 +806,21 @@
           "sup_low": 41.540000915527344
         }
       },
-      "created_at": "2026-12-22T17:25:47.674881+00:00"
+      "created_at": "2026-12-22T17:25:47.674881+00:00",
+      "extreme_time": "2026-12-22T17:45:00+00:00",
+      "extreme_price": 41.20500183105469,
+      "line_points": [
+        {
+          "time": "2026-12-22T17:00:00+00:00",
+          "price": 41.39500045776367
+        },
+        {
+          "i": 1861,
+          "time": "2026-12-22T17:45:00+00:00",
+          "price": 41.20500183105469,
+          "label": "LL"
+        }
+      ]
     },
     "US30": {
       "direction": "SHORT",
