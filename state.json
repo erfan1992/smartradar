@@ -522,7 +522,7 @@
     },
     "LTCUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-22T15:15:00+00:00",
       "breakout_close": 41.926998138427734,
       "structure": {
@@ -583,7 +583,21 @@
           "sup_low": 40.047000885009766
         }
       },
-      "created_at": "2026-12-22T15:31:23.022883+00:00"
+      "created_at": "2026-12-22T15:31:23.022883+00:00",
+      "extreme_time": "2026-12-22T18:15:00+00:00",
+      "extreme_price": 41.1510009765625,
+      "line_points": [
+        {
+          "time": "2026-12-22T15:15:00+00:00",
+          "price": 41.926998138427734
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-22T18:15:00+00:00",
+          "price": 41.1510009765625,
+          "label": "LL"
+        }
+      ]
     },
     "DOGEUSD": {
       "direction": "SHORT",
@@ -1126,7 +1140,7 @@
     },
     "EURUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-22T17:45:00+00:00",
       "breakout_close": 1.0705492496490479,
       "structure": {
@@ -1187,7 +1201,21 @@
           "sup_low": 1.0666667222976685
         }
       },
-      "created_at": "2026-12-22T18:01:11.932101+00:00"
+      "created_at": "2026-12-22T18:01:11.932101+00:00",
+      "extreme_time": "2026-12-22T18:15:00+00:00",
+      "extreme_price": 1.0706638097763062,
+      "line_points": [
+        {
+          "time": "2026-12-22T17:45:00+00:00",
+          "price": 1.0705492496490479
+        },
+        {
+          "i": 2065,
+          "time": "2026-12-22T18:15:00+00:00",
+          "price": 1.0706638097763062,
+          "label": "HH"
+        }
+      ]
     },
     "USDCAD": {
       "direction": "SHORT",
@@ -1321,7 +1349,7 @@
     },
     "USDCHF": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-22T17:45:00+00:00",
       "breakout_close": 0.8646199703216553,
       "structure": {
@@ -1382,7 +1410,21 @@
           "sup_low": 0.8647099733352661
         }
       },
-      "created_at": "2026-12-22T18:20:52.936500+00:00"
+      "created_at": "2026-12-22T18:20:52.936500+00:00",
+      "extreme_time": "2026-12-22T18:15:00+00:00",
+      "extreme_price": 0.8644400238990784,
+      "line_points": [
+        {
+          "time": "2026-12-22T17:45:00+00:00",
+          "price": 0.8646199703216553
+        },
+        {
+          "i": 2060,
+          "time": "2026-12-22T18:15:00+00:00",
+          "price": 0.8644400238990784,
+          "label": "HL"
+        }
+      ]
     },
     "NZDUSD": {
       "direction": "LONG",
