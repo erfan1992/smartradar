@@ -1479,7 +1479,7 @@
     },
     "GBPUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-22T20:30:00+00:00",
       "breakout_close": 1.2792140245437622,
       "structure": {
@@ -1540,7 +1540,21 @@
           "sup_low": 1.2721998691558838
         }
       },
-      "created_at": "2026-12-22T20:45:51.949196+00:00"
+      "created_at": "2026-12-22T20:45:51.949196+00:00",
+      "extreme_time": "2026-12-22T20:45:00+00:00",
+      "extreme_price": 1.2791812419891357,
+      "line_points": [
+        {
+          "time": "2026-12-22T20:30:00+00:00",
+          "price": 1.2792140245437622
+        },
+        {
+          "i": 2075,
+          "time": "2026-12-22T20:45:00+00:00",
+          "price": 1.2791812419891357,
+          "label": "LL"
+        }
+      ]
     }
   },
   "trends": {
