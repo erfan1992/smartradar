@@ -889,7 +889,7 @@
     },
     "USDCHF": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-22T16:45:00+00:00",
       "breakout_close": 0.8645399808883667,
       "structure": {
@@ -950,7 +950,21 @@
           "sup_low": 0.8647099733352661
         }
       },
-      "created_at": "2026-12-22T17:20:59.891631+00:00"
+      "created_at": "2026-12-22T17:20:59.891631+00:00",
+      "extreme_time": "2026-12-22T17:00:00+00:00",
+      "extreme_price": 0.8643100261688232,
+      "line_points": [
+        {
+          "time": "2026-12-22T16:45:00+00:00",
+          "price": 0.8645399808883667
+        },
+        {
+          "i": 2055,
+          "time": "2026-12-22T17:00:00+00:00",
+          "price": 0.8643100261688232,
+          "label": "HL"
+        }
+      ]
     },
     "XAGUSD": {
       "direction": "SHORT",
