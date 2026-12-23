@@ -954,7 +954,7 @@
     },
     "BNBUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-23T18:15:00+00:00",
       "breakout_close": 451.6000061035156,
       "structure": {
@@ -1015,7 +1015,21 @@
           "sup_low": 428.0
         }
       },
-      "created_at": "2026-12-23T19:11:14.351273+00:00"
+      "created_at": "2026-12-23T19:11:14.351273+00:00",
+      "extreme_time": "2026-12-23T19:30:00+00:00",
+      "extreme_price": 453.760009765625,
+      "line_points": [
+        {
+          "time": "2026-12-23T18:15:00+00:00",
+          "price": 451.6000061035156
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T19:30:00+00:00",
+          "price": 453.760009765625,
+          "label": "HH"
+        }
+      ]
     },
     "USDJPY": {
       "direction": "LONG",
