@@ -968,7 +968,7 @@
     },
     "GRAMUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-23T06:15:00+00:00",
       "breakout_close": 0.7198460102081299,
       "structure": {
@@ -1029,7 +1029,21 @@
           "sup_low": 0.7064151167869568
         }
       },
-      "created_at": "2026-12-23T06:31:16.425015+00:00"
+      "created_at": "2026-12-23T06:31:16.425015+00:00",
+      "extreme_time": "2026-12-23T06:30:00+00:00",
+      "extreme_price": 0.7198978662490845,
+      "line_points": [
+        {
+          "time": "2026-12-23T06:15:00+00:00",
+          "price": 0.7198460102081299
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T06:30:00+00:00",
+          "price": 0.7198978662490845,
+          "label": "LH"
+        }
+      ]
     },
     "EURJPY": {
       "direction": "LONG",
