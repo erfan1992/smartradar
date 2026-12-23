@@ -1677,31 +1677,6 @@
       ],
       "warning_sent": false
     },
-    "EURUSD": {
-      "direction": "LONG",
-      "status": "WARNING",
-      "created_at": "2026-12-22T23:01:08.297941+00:00",
-      "line_points": [
-        {
-          "time": "2026-12-22T17:45:00+00:00",
-          "price": 1.0705492496490479
-        },
-        {
-          "i": 2065,
-          "time": "2026-12-22T18:15:00+00:00",
-          "price": 1.0706638097763062,
-          "label": "HH"
-        },
-        {
-          "i": 2081,
-          "time": "2026-12-22T22:15:00+00:00",
-          "price": 1.0699764490127563,
-          "label": "HL"
-        }
-      ],
-      "warning_sent": true,
-      "warning_time": "2026-12-23T04:16:09.049367+00:00"
-    },
     "ETHUSD": {
       "direction": "SHORT",
       "status": "ACTIVE",
