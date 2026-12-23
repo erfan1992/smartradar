@@ -522,7 +522,7 @@
     },
     "LTCUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-23T07:45:00+00:00",
       "breakout_close": 41.79100036621094,
       "structure": {
@@ -583,7 +583,21 @@
           "sup_low": 40.96099853515625
         }
       },
-      "created_at": "2026-12-23T08:05:55.842209+00:00"
+      "created_at": "2026-12-23T08:05:55.842209+00:00",
+      "extreme_time": "2026-12-23T12:00:00+00:00",
+      "extreme_price": 41.731998443603516,
+      "line_points": [
+        {
+          "time": "2026-12-23T07:45:00+00:00",
+          "price": 41.79100036621094
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T12:00:00+00:00",
+          "price": 41.731998443603516,
+          "label": "LL"
+        }
+      ]
     },
     "AUDUSD": {
       "direction": "SHORT",
@@ -1019,7 +1033,7 @@
     },
     "ADAUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-23T10:30:00+00:00",
       "breakout_close": 0.12746000289916992,
       "structure": {
@@ -1080,7 +1094,21 @@
           "sup_low": 0.12171000242233276
         }
       },
-      "created_at": "2026-12-23T10:51:15.340296+00:00"
+      "created_at": "2026-12-23T10:51:15.340296+00:00",
+      "extreme_time": "2026-12-23T12:00:00+00:00",
+      "extreme_price": 0.12633000314235687,
+      "line_points": [
+        {
+          "time": "2026-12-23T10:30:00+00:00",
+          "price": 0.12746000289916992
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T12:00:00+00:00",
+          "price": 0.12633000314235687,
+          "label": "LL"
+        }
+      ]
     },
     "USDCAD": {
       "direction": "LONG",
