@@ -1163,7 +1163,7 @@
     },
     "ADAUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-23T20:15:00+00:00",
       "breakout_close": 0.12643000483512878,
       "structure": {
@@ -1224,7 +1224,21 @@
           "sup_low": 0.12171000242233276
         }
       },
-      "created_at": "2026-12-23T20:31:16.497447+00:00"
+      "created_at": "2026-12-23T20:31:16.497447+00:00",
+      "extreme_time": "2026-12-23T21:45:00+00:00",
+      "extreme_price": 0.12613999843597412,
+      "line_points": [
+        {
+          "time": "2026-12-23T20:15:00+00:00",
+          "price": 0.12643000483512878
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T21:45:00+00:00",
+          "price": 0.12613999843597412,
+          "label": "LL"
+        }
+      ]
     },
     "GBPUSD": {
       "direction": "LONG",
@@ -1451,7 +1465,7 @@
     },
     "BNBUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-23T21:00:00+00:00",
       "breakout_close": 452.9700012207031,
       "structure": {
@@ -1512,7 +1526,21 @@
           "sup_low": 428.0
         }
       },
-      "created_at": "2026-12-23T21:16:05.077796+00:00"
+      "created_at": "2026-12-23T21:16:05.077796+00:00",
+      "extreme_time": "2026-12-23T21:45:00+00:00",
+      "extreme_price": 451.95001220703125,
+      "line_points": [
+        {
+          "time": "2026-12-23T21:00:00+00:00",
+          "price": 452.9700012207031
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T21:45:00+00:00",
+          "price": 451.95001220703125,
+          "label": "LL"
+        }
+      ]
     },
     "DOGEUSD": {
       "direction": "SHORT",
