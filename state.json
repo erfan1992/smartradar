@@ -889,7 +889,7 @@
     },
     "EURJPY": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-23T07:00:00+00:00",
       "breakout_close": 172.72799682617188,
       "structure": {
@@ -950,11 +950,25 @@
           "sup_low": 172.30499267578125
         }
       },
-      "created_at": "2026-12-23T07:15:57.843517+00:00"
+      "created_at": "2026-12-23T07:15:57.843517+00:00",
+      "extreme_time": "2026-12-23T07:30:00+00:00",
+      "extreme_price": 172.81700134277344,
+      "line_points": [
+        {
+          "time": "2026-12-23T07:00:00+00:00",
+          "price": 172.72799682617188
+        },
+        {
+          "i": 2085,
+          "time": "2026-12-23T07:30:00+00:00",
+          "price": 172.81700134277344,
+          "label": "HH"
+        }
+      ]
     },
     "GBPJPY": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-23T07:00:00+00:00",
       "breakout_close": 206.37600708007812,
       "structure": {
@@ -1015,7 +1029,21 @@
           "sup_low": 205.41700744628906
         }
       },
-      "created_at": "2026-12-23T07:16:00.052885+00:00"
+      "created_at": "2026-12-23T07:16:00.052885+00:00",
+      "extreme_time": "2026-12-23T07:30:00+00:00",
+      "extreme_price": 206.54200744628906,
+      "line_points": [
+        {
+          "time": "2026-12-23T07:00:00+00:00",
+          "price": 206.37600708007812
+        },
+        {
+          "i": 2085,
+          "time": "2026-12-23T07:30:00+00:00",
+          "price": 206.54200744628906,
+          "label": "HH"
+        }
+      ]
     },
     "XAGUSD": {
       "direction": "LONG",
