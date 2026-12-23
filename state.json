@@ -824,7 +824,7 @@
     },
     "LTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-23T05:45:00+00:00",
       "breakout_close": 41.53900146484375,
       "structure": {
@@ -885,7 +885,21 @@
           "sup_low": 40.96099853515625
         }
       },
-      "created_at": "2026-12-23T06:05:57.980722+00:00"
+      "created_at": "2026-12-23T06:05:57.980722+00:00",
+      "extreme_time": "2026-12-23T06:15:00+00:00",
+      "extreme_price": 41.87200164794922,
+      "line_points": [
+        {
+          "time": "2026-12-23T05:45:00+00:00",
+          "price": 41.53900146484375
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-23T06:15:00+00:00",
+          "price": 41.87200164794922,
+          "label": "HH"
+        }
+      ]
     },
     "NZDUSD": {
       "direction": "LONG",
