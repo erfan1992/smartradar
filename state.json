@@ -1409,7 +1409,7 @@
     },
     "USDJPY": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-23T16:45:00+00:00",
       "breakout_close": 161.88499450683594,
       "structure": {
@@ -1470,7 +1470,21 @@
           "sup_low": 161.35800170898438
         }
       },
-      "created_at": "2026-12-23T17:15:54.943369+00:00"
+      "created_at": "2026-12-23T17:15:54.943369+00:00",
+      "extreme_time": "2026-12-23T17:30:00+00:00",
+      "extreme_price": 161.56700134277344,
+      "line_points": [
+        {
+          "time": "2026-12-23T16:45:00+00:00",
+          "price": 161.88499450683594
+        },
+        {
+          "i": 2078,
+          "time": "2026-12-23T17:30:00+00:00",
+          "price": 161.56700134277344,
+          "label": "LL"
+        }
+      ]
     },
     "DOGEUSD": {
       "direction": "LONG",
