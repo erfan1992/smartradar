@@ -1214,7 +1214,7 @@
     },
     "NZDUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-24T00:15:00+00:00",
       "breakout_close": 0.5377211570739746,
       "structure": {
@@ -1275,7 +1275,21 @@
           "sup_low": 0.534273624420166
         }
       },
-      "created_at": "2026-12-24T00:31:07.973724+00:00"
+      "created_at": "2026-12-24T00:31:07.973724+00:00",
+      "extreme_time": "2026-12-24T01:15:00+00:00",
+      "extreme_price": 0.5376633405685425,
+      "line_points": [
+        {
+          "time": "2026-12-24T00:15:00+00:00",
+          "price": 0.5377211570739746
+        },
+        {
+          "i": 2089,
+          "time": "2026-12-24T01:15:00+00:00",
+          "price": 0.5376633405685425,
+          "label": "HL"
+        }
+      ]
     },
     "USDJPY": {
       "direction": "SHORT",
@@ -1488,7 +1502,7 @@
     },
     "BTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-24T01:00:00+00:00",
       "breakout_close": 47114.26171875,
       "structure": {
@@ -1549,7 +1563,21 @@
           "sup_low": 44444.0
         }
       },
-      "created_at": "2026-12-24T01:21:04.017628+00:00"
+      "created_at": "2026-12-24T01:21:04.017628+00:00",
+      "extreme_time": "2026-12-24T01:15:00+00:00",
+      "extreme_price": 47171.25,
+      "line_points": [
+        {
+          "time": "2026-12-24T01:00:00+00:00",
+          "price": 47114.26171875
+        },
+        {
+          "i": 2874,
+          "time": "2026-12-24T01:15:00+00:00",
+          "price": 47171.25,
+          "label": "HH"
+        }
+      ]
     }
   },
   "trends": {
