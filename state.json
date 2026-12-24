@@ -1293,7 +1293,7 @@
     },
     "EURJPY": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-24T21:15:00+00:00",
       "breakout_close": 173.3040008544922,
       "structure": {
@@ -1354,7 +1354,21 @@
           "sup_low": 172.22900390625
         }
       },
-      "created_at": "2026-12-24T21:31:05.866183+00:00"
+      "created_at": "2026-12-24T21:31:05.866183+00:00",
+      "extreme_time": "2026-12-24T21:30:00+00:00",
+      "extreme_price": 173.40199279785156,
+      "line_points": [
+        {
+          "time": "2026-12-24T21:15:00+00:00",
+          "price": 173.3040008544922
+        },
+        {
+          "i": 2085,
+          "time": "2026-12-24T21:30:00+00:00",
+          "price": 173.40199279785156,
+          "label": "LH"
+        }
+      ]
     },
     "BTCUSD": {
       "direction": "LONG",
