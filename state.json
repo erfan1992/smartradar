@@ -1502,7 +1502,7 @@
     },
     "LTCUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-24T18:30:00+00:00",
       "breakout_close": 42.07500076293945,
       "structure": {
@@ -1563,7 +1563,21 @@
           "sup_low": 40.96099853515625
         }
       },
-      "created_at": "2026-12-24T18:46:13.534109+00:00"
+      "created_at": "2026-12-24T18:46:13.534109+00:00",
+      "extreme_time": "2026-12-24T19:30:00+00:00",
+      "extreme_price": 41.68600082397461,
+      "line_points": [
+        {
+          "time": "2026-12-24T18:30:00+00:00",
+          "price": 42.07500076293945
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-24T19:30:00+00:00",
+          "price": 41.68600082397461,
+          "label": "LL"
+        }
+      ]
     },
     "GBPJPY": {
       "direction": "SHORT",
