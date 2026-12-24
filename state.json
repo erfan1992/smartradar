@@ -327,7 +327,7 @@
     },
     "GBPJPY": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-23T09:00:00+00:00",
       "breakout_close": 206.74899291992188,
       "structure": {
@@ -388,7 +388,21 @@
           "sup_low": 205.88699340820312
         }
       },
-      "created_at": "2026-12-23T09:15:56.622082+00:00"
+      "created_at": "2026-12-23T09:15:56.622082+00:00",
+      "extreme_time": "2026-12-24T06:00:00+00:00",
+      "extreme_price": 206.75900268554688,
+      "line_points": [
+        {
+          "time": "2026-12-23T09:00:00+00:00",
+          "price": 206.74899291992188
+        },
+        {
+          "i": 2085,
+          "time": "2026-12-24T06:00:00+00:00",
+          "price": 206.75900268554688,
+          "label": "HH"
+        }
+      ]
     },
     "USDCAD": {
       "direction": "LONG",
