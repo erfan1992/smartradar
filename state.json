@@ -1177,7 +1177,7 @@
     },
     "GBPJPY": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-24T08:30:00+00:00",
       "breakout_close": 206.58299255371094,
       "structure": {
@@ -1238,7 +1238,21 @@
           "sup_low": 205.88699340820312
         }
       },
-      "created_at": "2026-12-24T08:45:47.675593+00:00"
+      "created_at": "2026-12-24T08:45:47.675593+00:00",
+      "extreme_time": "2026-12-24T08:45:00+00:00",
+      "extreme_price": 206.51600646972656,
+      "line_points": [
+        {
+          "time": "2026-12-24T08:30:00+00:00",
+          "price": 206.58299255371094
+        },
+        {
+          "i": 2085,
+          "time": "2026-12-24T08:45:00+00:00",
+          "price": 206.51600646972656,
+          "label": "LL"
+        }
+      ]
     },
     "AUDUSD": {
       "direction": "SHORT",
