@@ -1149,7 +1149,7 @@
     },
     "AUDUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-24T01:00:00+00:00",
       "breakout_close": 0.6509568691253662,
       "structure": {
@@ -1210,7 +1210,21 @@
           "sup_low": 0.6457028388977051
         }
       },
-      "created_at": "2026-12-24T01:20:56.348800+00:00"
+      "created_at": "2026-12-24T01:20:56.348800+00:00",
+      "extreme_time": "2026-12-24T02:15:00+00:00",
+      "extreme_price": 0.6516355872154236,
+      "line_points": [
+        {
+          "time": "2026-12-24T01:00:00+00:00",
+          "price": 0.6509568691253662
+        },
+        {
+          "i": 2094,
+          "time": "2026-12-24T02:15:00+00:00",
+          "price": 0.6516355872154236,
+          "label": "HH"
+        }
+      ]
     },
     "BTCUSD": {
       "direction": "LONG",
