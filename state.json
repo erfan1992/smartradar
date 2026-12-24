@@ -2106,30 +2106,6 @@
       ],
       "warning_sent": false
     },
-    "GRAMUSD": {
-      "direction": "SHORT",
-      "status": "ACTIVE",
-      "created_at": "2026-12-24T20:31:23.091329+00:00",
-      "line_points": [
-        {
-          "time": "2026-12-24T16:15:00+00:00",
-          "price": 0.7377347946166992
-        },
-        {
-          "i": 2877,
-          "time": "2026-12-24T17:15:00+00:00",
-          "price": 0.7326008081436157,
-          "label": "LL"
-        },
-        {
-          "i": 2877,
-          "time": "2026-12-24T19:45:00+00:00",
-          "price": 0.7271552681922913,
-          "label": "LH"
-        }
-      ],
-      "warning_sent": false
-    },
     "LTCUSD": {
       "direction": "SHORT",
       "status": "ACTIVE",
