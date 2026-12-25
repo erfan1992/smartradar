@@ -1214,7 +1214,7 @@
     },
     "LTCUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-25T02:30:00+00:00",
       "breakout_close": 42.32500076293945,
       "structure": {
@@ -1275,7 +1275,21 @@
           "sup_low": 41.12799835205078
         }
       },
-      "created_at": "2026-12-25T02:46:06.876931+00:00"
+      "created_at": "2026-12-25T02:46:06.876931+00:00",
+      "extreme_time": "2026-12-25T02:45:00+00:00",
+      "extreme_price": 42.20600128173828,
+      "line_points": [
+        {
+          "time": "2026-12-25T02:30:00+00:00",
+          "price": 42.32500076293945
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-25T02:45:00+00:00",
+          "price": 42.20600128173828,
+          "label": "LL"
+        }
+      ]
     },
     "BTCUSD": {
       "direction": "SHORT",
