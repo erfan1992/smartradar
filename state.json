@@ -1307,7 +1307,7 @@
     },
     "GRAMUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-25T07:00:00+00:00",
       "breakout_close": 0.7419931292533875,
       "structure": {
@@ -1368,7 +1368,21 @@
           "sup_low": 0.7130083441734314
         }
       },
-      "created_at": "2026-12-25T07:36:09.682885+00:00"
+      "created_at": "2026-12-25T07:36:09.682885+00:00",
+      "extreme_time": "2026-12-25T08:00:00+00:00",
+      "extreme_price": 0.7530050873756409,
+      "line_points": [
+        {
+          "time": "2026-12-25T07:00:00+00:00",
+          "price": 0.7419931292533875
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-25T08:00:00+00:00",
+          "price": 0.7530050873756409,
+          "label": "HH"
+        }
+      ]
     },
     "USDCAD": {
       "direction": "SHORT",
