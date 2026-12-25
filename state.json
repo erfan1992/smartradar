@@ -1242,7 +1242,7 @@
     },
     "ADAUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-25T17:00:00+00:00",
       "breakout_close": 0.12951000034809113,
       "structure": {
@@ -1303,7 +1303,21 @@
           "sup_low": 0.12171000242233276
         }
       },
-      "created_at": "2026-12-25T17:21:02.340409+00:00"
+      "created_at": "2026-12-25T17:21:02.340409+00:00",
+      "extreme_time": "2026-12-25T18:00:00+00:00",
+      "extreme_price": 0.1288899928331375,
+      "line_points": [
+        {
+          "time": "2026-12-25T17:00:00+00:00",
+          "price": 0.12951000034809113
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-25T18:00:00+00:00",
+          "price": 0.1288899928331375,
+          "label": "LL"
+        }
+      ]
     },
     "XRPUSD": {
       "direction": "LONG",
