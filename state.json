@@ -1451,7 +1451,7 @@
     },
     "ADAUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-25T18:45:00+00:00",
       "breakout_close": 0.12939999997615814,
       "structure": {
@@ -1512,7 +1512,21 @@
           "sup_low": 0.12171000242233276
         }
       },
-      "created_at": "2026-12-25T19:06:14.615414+00:00"
+      "created_at": "2026-12-25T19:06:14.615414+00:00",
+      "extreme_time": "2026-12-25T19:00:00+00:00",
+      "extreme_price": 0.1294499933719635,
+      "line_points": [
+        {
+          "time": "2026-12-25T18:45:00+00:00",
+          "price": 0.12939999997615814
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-25T19:00:00+00:00",
+          "price": 0.1294499933719635,
+          "label": "LH"
+        }
+      ]
     },
     "GRAMUSD": {
       "direction": "LONG",
