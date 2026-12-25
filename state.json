@@ -1270,7 +1270,7 @@
     },
     "GRAMUSD": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-25T11:15:00+00:00",
       "breakout_close": 0.7464739084243774,
       "structure": {
@@ -1331,7 +1331,21 @@
           "sup_low": 0.7130083441734314
         }
       },
-      "created_at": "2026-12-25T11:35:57.117250+00:00"
+      "created_at": "2026-12-25T11:35:57.117250+00:00",
+      "extreme_time": "2026-12-25T11:30:00+00:00",
+      "extreme_price": 0.7457671165466309,
+      "line_points": [
+        {
+          "time": "2026-12-25T11:15:00+00:00",
+          "price": 0.7464739084243774
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-25T11:30:00+00:00",
+          "price": 0.7457671165466309,
+          "label": "LL"
+        }
+      ]
     },
     "XRPUSD": {
       "direction": "LONG",
