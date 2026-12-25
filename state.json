@@ -940,7 +940,7 @@
     },
     "GBPJPY": {
       "direction": "SHORT",
-      "phase": "WAIT_LOWER_LOW",
+      "phase": "WAIT_FIRST_CONFIRMED_HIGH",
       "breakout_time": "2026-12-25T00:45:00+00:00",
       "breakout_close": 206.6959991455078,
       "structure": {
@@ -1001,7 +1001,21 @@
           "sup_low": 205.6649932861328
         }
       },
-      "created_at": "2026-12-25T01:05:55.091755+00:00"
+      "created_at": "2026-12-25T01:05:55.091755+00:00",
+      "extreme_time": "2026-12-25T03:45:00+00:00",
+      "extreme_price": 206.68899536132812,
+      "line_points": [
+        {
+          "time": "2026-12-25T00:45:00+00:00",
+          "price": 206.6959991455078
+        },
+        {
+          "i": 2083,
+          "time": "2026-12-25T03:45:00+00:00",
+          "price": 206.68899536132812,
+          "label": "LL"
+        }
+      ]
     },
     "NZDUSD": {
       "direction": "SHORT",
