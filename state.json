@@ -1149,7 +1149,7 @@
     },
     "EURUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-25T03:30:00+00:00",
       "breakout_close": 1.0705492496490479,
       "structure": {
@@ -1210,7 +1210,21 @@
           "sup_low": 1.0666667222976685
         }
       },
-      "created_at": "2026-12-25T03:45:51.785754+00:00"
+      "created_at": "2026-12-25T03:45:51.785754+00:00",
+      "extreme_time": "2026-12-25T04:15:00+00:00",
+      "extreme_price": 1.0708931684494019,
+      "line_points": [
+        {
+          "time": "2026-12-25T03:30:00+00:00",
+          "price": 1.0705492496490479
+        },
+        {
+          "i": 2079,
+          "time": "2026-12-25T04:15:00+00:00",
+          "price": 1.0708931684494019,
+          "label": "HH"
+        }
+      ]
     },
     "USDJPY": {
       "direction": "SHORT",
