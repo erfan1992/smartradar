@@ -917,7 +917,7 @@
     },
     "SOLUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T05:30:00+00:00",
       "breakout_close": 59.86000061035156,
       "structure": {
@@ -978,11 +978,25 @@
           "sup_low": 57.90999984741211
         }
       },
-      "created_at": "2026-12-26T05:46:01.171061+00:00"
+      "created_at": "2026-12-26T05:46:01.171061+00:00",
+      "extreme_time": "2026-12-26T08:00:00+00:00",
+      "extreme_price": 59.95000076293945,
+      "line_points": [
+        {
+          "time": "2026-12-26T05:30:00+00:00",
+          "price": 59.86000061035156
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T08:00:00+00:00",
+          "price": 59.95000076293945,
+          "label": "HH"
+        }
+      ]
     },
     "BNBUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T06:30:00+00:00",
       "breakout_close": 462.3699951171875,
       "structure": {
@@ -1043,11 +1057,25 @@
           "sup_low": 444.70001220703125
         }
       },
-      "created_at": "2026-12-26T06:45:58.025980+00:00"
+      "created_at": "2026-12-26T06:45:58.025980+00:00",
+      "extreme_time": "2026-12-26T08:00:00+00:00",
+      "extreme_price": 465.32000732421875,
+      "line_points": [
+        {
+          "time": "2026-12-26T06:30:00+00:00",
+          "price": 462.3699951171875
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T08:00:00+00:00",
+          "price": 465.32000732421875,
+          "label": "HH"
+        }
+      ]
     },
     "BTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T07:00:00+00:00",
       "breakout_close": 48965.4609375,
       "structure": {
@@ -1108,11 +1136,25 @@
           "sup_low": 44483.7109375
         }
       },
-      "created_at": "2026-12-26T07:35:52.399242+00:00"
+      "created_at": "2026-12-26T07:35:52.399242+00:00",
+      "extreme_time": "2026-12-26T08:00:00+00:00",
+      "extreme_price": 49269.48828125,
+      "line_points": [
+        {
+          "time": "2026-12-26T07:00:00+00:00",
+          "price": 48965.4609375
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T08:00:00+00:00",
+          "price": 49269.48828125,
+          "label": "HH"
+        }
+      ]
     },
     "ETHUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T07:45:00+00:00",
       "breakout_close": 1566.4000244140625,
       "structure": {
@@ -1173,11 +1215,25 @@
           "sup_low": 1446.239990234375
         }
       },
-      "created_at": "2026-12-26T08:01:22.058541+00:00"
+      "created_at": "2026-12-26T08:01:22.058541+00:00",
+      "extreme_time": "2026-12-26T08:00:00+00:00",
+      "extreme_price": 1570.06005859375,
+      "line_points": [
+        {
+          "time": "2026-12-26T07:45:00+00:00",
+          "price": 1566.4000244140625
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T08:00:00+00:00",
+          "price": 1570.06005859375,
+          "label": "HH"
+        }
+      ]
     },
     "DOGEUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T07:45:00+00:00",
       "breakout_close": 0.04927999898791313,
       "structure": {
@@ -1238,7 +1294,21 @@
           "sup_low": 0.04665999859571457
         }
       },
-      "created_at": "2026-12-26T08:01:27.654599+00:00"
+      "created_at": "2026-12-26T08:01:27.654599+00:00",
+      "extreme_time": "2026-12-26T08:00:00+00:00",
+      "extreme_price": 0.0493599995970726,
+      "line_points": [
+        {
+          "time": "2026-12-26T07:45:00+00:00",
+          "price": 0.04927999898791313
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T08:00:00+00:00",
+          "price": 0.0493599995970726,
+          "label": "HH"
+        }
+      ]
     },
     "GRAMUSD": {
       "direction": "LONG",
