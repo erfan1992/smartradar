@@ -1736,30 +1736,6 @@
       ],
       "warning_sent": false
     },
-    "DOGEUSD": {
-      "direction": "SHORT",
-      "status": "ACTIVE",
-      "created_at": "2026-12-26T05:46:07.108045+00:00",
-      "line_points": [
-        {
-          "time": "2026-12-26T02:45:00+00:00",
-          "price": 0.04966999962925911
-        },
-        {
-          "i": 2876,
-          "time": "2026-12-26T03:00:00+00:00",
-          "price": 0.049559999257326126,
-          "label": "LL"
-        },
-        {
-          "i": 2877,
-          "time": "2026-12-26T05:00:00+00:00",
-          "price": 0.049309998750686646,
-          "label": "LH"
-        }
-      ],
-      "warning_sent": false
-    },
     "NZDUSD": {
       "direction": "LONG",
       "status": "ACTIVE",
