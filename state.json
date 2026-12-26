@@ -982,7 +982,7 @@
     },
     "ETHUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-25T23:30:00+00:00",
       "breakout_close": 1589.6800537109375,
       "structure": {
@@ -1043,7 +1043,21 @@
           "sup_low": 1446.9000244140625
         }
       },
-      "created_at": "2026-12-25T23:46:07.417905+00:00"
+      "created_at": "2026-12-25T23:46:07.417905+00:00",
+      "extreme_time": "2026-12-26T00:45:00+00:00",
+      "extreme_price": 1591.97998046875,
+      "line_points": [
+        {
+          "time": "2026-12-25T23:30:00+00:00",
+          "price": 1589.6800537109375
+        },
+        {
+          "i": 2876,
+          "time": "2026-12-26T00:45:00+00:00",
+          "price": 1591.97998046875,
+          "label": "LH"
+        }
+      ]
     },
     "SOLUSD": {
       "direction": "LONG",
@@ -1112,7 +1126,7 @@
     },
     "XRPUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-25T23:30:00+00:00",
       "breakout_close": 0.8194000124931335,
       "structure": {
@@ -1173,7 +1187,21 @@
           "sup_low": 0.7346000075340271
         }
       },
-      "created_at": "2026-12-25T23:46:12.860382+00:00"
+      "created_at": "2026-12-25T23:46:12.860382+00:00",
+      "extreme_time": "2026-12-26T00:45:00+00:00",
+      "extreme_price": 0.8205999732017517,
+      "line_points": [
+        {
+          "time": "2026-12-25T23:30:00+00:00",
+          "price": 0.8194000124931335
+        },
+        {
+          "i": 2876,
+          "time": "2026-12-26T00:45:00+00:00",
+          "price": 0.8205999732017517,
+          "label": "HH"
+        }
+      ]
     },
     "BTCUSD": {
       "direction": "LONG",
@@ -1451,7 +1479,7 @@
     },
     "BNBUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T00:30:00+00:00",
       "breakout_close": 467.1300048828125,
       "structure": {
@@ -1512,7 +1540,21 @@
           "sup_low": 444.70001220703125
         }
       },
-      "created_at": "2026-12-26T01:21:01.667072+00:00"
+      "created_at": "2026-12-26T01:21:01.667072+00:00",
+      "extreme_time": "2026-12-26T00:45:00+00:00",
+      "extreme_price": 468.1300048828125,
+      "line_points": [
+        {
+          "time": "2026-12-26T00:30:00+00:00",
+          "price": 467.1300048828125
+        },
+        {
+          "i": 2876,
+          "time": "2026-12-26T00:45:00+00:00",
+          "price": 468.1300048828125,
+          "label": "LH"
+        }
+      ]
     }
   },
   "trends": {
