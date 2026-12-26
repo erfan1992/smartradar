@@ -1140,7 +1140,7 @@
     },
     "BTCUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T05:30:00+00:00",
       "breakout_close": 48970.41015625,
       "structure": {
@@ -1201,7 +1201,21 @@
           "sup_low": 44483.7109375
         }
       },
-      "created_at": "2026-12-26T05:50:56.851929+00:00"
+      "created_at": "2026-12-26T05:50:56.851929+00:00",
+      "extreme_time": "2026-12-26T05:45:00+00:00",
+      "extreme_price": 49025.921875,
+      "line_points": [
+        {
+          "time": "2026-12-26T05:30:00+00:00",
+          "price": 48970.41015625
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T05:45:00+00:00",
+          "price": 49025.921875,
+          "label": "LH"
+        }
+      ]
     },
     "ETHUSD": {
       "direction": "LONG",
