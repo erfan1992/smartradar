@@ -1154,7 +1154,7 @@
     },
     "SOLUSD": {
       "direction": "LONG",
-      "phase": "WAIT_HIGHER_HIGH",
+      "phase": "WAIT_FIRST_CONFIRMED_LOW",
       "breakout_time": "2026-12-26T08:45:00+00:00",
       "breakout_close": 59.9900016784668,
       "structure": {
@@ -1215,7 +1215,21 @@
           "sup_low": 57.90999984741211
         }
       },
-      "created_at": "2026-12-26T09:21:08.429635+00:00"
+      "created_at": "2026-12-26T09:21:08.429635+00:00",
+      "extreme_time": "2026-12-26T09:30:00+00:00",
+      "extreme_price": 60.09000015258789,
+      "line_points": [
+        {
+          "time": "2026-12-26T08:45:00+00:00",
+          "price": 59.9900016784668
+        },
+        {
+          "i": 2877,
+          "time": "2026-12-26T09:30:00+00:00",
+          "price": 60.09000015258789,
+          "label": "HH"
+        }
+      ]
     },
     "BTCUSD": {
       "direction": "SHORT",
