@@ -1,0 +1,35 @@
+name: Smart Radar Overnight Research
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Runs once daily; the Python runner enforces a 30-minute hard limit.
+    - cron: "17 1 * * *"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: smart-radar-overnight
+  cancel-in-progress: false
+
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+      - run: pip install -r requirements.txt
+      - name: Run bounded offline evaluation
+        run: python -m learning.overnight
+      - name: Save research artifacts (no merge/deploy)
+        run: |
+          git config user.name "Smart Radar Research Bot"
+          git config user.email "smart-radar@users.noreply.github.com"
+          git add data/research/
+          git diff --cached --quiet || git commit -m "Save overnight research report"
+          git push
