@@ -5,7 +5,9 @@ Multi-market, 5-minute, signal-only research scanner.
 ## Important status
 - Uses Yahoo Finance through `yfinance`; no market-data API key is required.
 - Telegram uses the existing `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID` GitHub secrets.
-- `TELEGRAM_ENABLED` defaults to `false`. Enable it only after checking data quality and paper-testing.
+- `TELEGRAM_ENABLED` defaults to `true` in the workflow and in `smart_radar.py`: sending is ON whenever both secrets are set. To pause sending without removing secrets, set the repository Variable `TELEGRAM_ENABLED` to `false`.
+- Signals are sent only after validation (trend/breakout on closed candles, valid entry/stop/TP1–TP3, finite risk:reward). Each confirmed signal is sent once per closed candle; `data/state.json` records successful sends so reruns never resend. A failed send is not marked sent and is retried on the next run.
+- A symbol with stale data (e.g. a closed market) is skipped for that run only; the scan of all other markets continues. No signal is ever generated from stale data.
 - No exchange connection, broker connection, order execution, or automatic trading exists.
 - The current score is a transparent rule score, **not** a neural-network probability.
 - Overnight job is a bounded audit scaffold in `SHADOW_ONLY`; it does not train a neural network or promote code.
@@ -20,13 +22,17 @@ Multi-market, 5-minute, signal-only research scanner.
 - `.claude/agents/`: eight role definitions.
 
 ## GitHub setup
-1. Upload the ZIP contents into the existing `smartradar` repository, preserving paths.
-2. Keep the workflow file at `.github/workflows/smart-radar.yml` (move the provided root-level copy there).
-3. Keep the scanner entrypoint named `smart_radar.py`.
-4. Add repository Actions secrets `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
-5. Initially leave repository variable `TELEGRAM_ENABLED` unset or set it to `false`.
-6. Run the workflow manually and inspect logs and `data/state.json`.
-7. Only after paper-testing, set repository variable `TELEGRAM_ENABLED` to `true`.
+Settings → Secrets and variables → Actions:
+
+1. **Secrets** (tab “Secrets”):
+   - `TELEGRAM_BOT_TOKEN` — token from @BotFather for your signal bot.
+   - `TELEGRAM_CHAT_ID` — numeric chat/channel ID where signals go (for a channel: add the bot as admin, then use the channel’s `-100…` ID).
+2. **Variables** (tab “Variables”):
+   - `TELEGRAM_ENABLED` — leave unset for the default `true` (sending ON), or set to `false` only to temporarily pause sending.
+3. Keep the workflow at `.github/workflows/smart-radar.yml` (name “Smart Radar”, every 5 minutes, Python 3.11) and the entrypoint named `smart_radar.py`.
+4. Run the workflow manually once (Actions → Smart Radar → Run workflow) and inspect the logs and `data/state.json`. The token is never printed in logs.
+
+> Note: a real Telegram send was **not** test-fired from the development sandbox (no bot token is available there). Delivery code is covered by unit tests with mocked HTTP; the first real confirmation is the first manual workflow run after the secrets above are set.
 
 ## Workflow placement
 The ZIP includes workflow templates at the root for convenience:

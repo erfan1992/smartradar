@@ -5,7 +5,13 @@ from .indicators import add_atr, confirmed_pivots
 
 
 def analyze(symbol, raw):
-    """Conservative breakout/retest candidate generator; not a profitability claim."""
+    """Conservative breakout/retest candidate generator; not a profitability claim.
+
+    Strategy rules are unchanged from the original project. This version only
+    adds explicit validation of the produced signal (finite entry/stop/targets,
+    correct ordering, risk:reward) before anything is sent to Telegram.
+    Only closed candles are used (the live candle is dropped in engine.data).
+    """
     if raw is None or len(raw) < 60:
         return None
     df = add_atr(raw, ATR_PERIOD).dropna()
@@ -20,6 +26,8 @@ def analyze(symbol, raw):
     atr = float(last["ATR"])
     close = float(last["Close"])
     if not math.isfinite(atr) or atr <= 0:
+        return None
+    if not math.isfinite(close):
         return None
 
     recent_high = max(p["price"] for p in highs[-3:])
@@ -50,16 +58,30 @@ def analyze(symbol, raw):
     entry = close
     stop = entry - 1.5 * atr if direction == "BUY" else entry + 1.5 * atr
     risk = abs(entry - stop)
-    if risk <= 0:
+    if risk <= 0 or not math.isfinite(risk):
         return None
     sign = 1 if direction == "BUY" else -1
     targets = [entry + sign * risk * r for r in (1, 2, 3)]
+
+    # --- Validation: only a complete, correctly ordered signal may be sent ---
+    values = [entry, stop, *targets]
+    if not all(math.isfinite(v) for v in values):
+        return None
+    if direction == "BUY":
+        if not (stop < entry < targets[0] < targets[1] < targets[2]):
+            return None
+    else:
+        if not (stop > entry > targets[0] > targets[1] > targets[2]):
+            return None
+    rr = [round(abs(t - entry) / risk, 2) for t in targets]
+
     return {
         "direction": direction,
         "signal_time": df.index[-1].isoformat(),
         "entry": round(entry, 8),
         "stop": round(stop, 8),
         "targets": [round(x, 8) for x in targets],
+        "risk_reward": rr,
         "score": score,
         "strategy": "confirmed_structure_breakout_v1",
         "atr": round(atr, 8),

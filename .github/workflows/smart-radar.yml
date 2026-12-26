@@ -34,7 +34,10 @@ jobs:
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          TELEGRAM_ENABLED: ${{ vars.TELEGRAM_ENABLED || 'false' }}
+          # Default is now "true": real delivery is on whenever the two
+          # secrets above are set. Set the repository Variable
+          # TELEGRAM_ENABLED=false only to temporarily pause sending.
+          TELEGRAM_ENABLED: ${{ vars.TELEGRAM_ENABLED || 'true' }}
         run: python smart_radar.py
 
       - name: Save state
@@ -42,5 +45,20 @@ jobs:
           git config user.name "Smart Radar Bot"
           git config user.email "smart-radar@users.noreply.github.com"
           git add data/state.json
-          git diff --cached --quiet || git commit -m "Update Smart Radar state"
-          git push
+          if git diff --cached --quiet; then
+            echo "No state changes to save."
+            exit 0
+          fi
+          git commit -m "Update Smart Radar state"
+          # Retry push a few times so a concurrent run cannot lose state.
+          for i in 1 2 3 4 5; do
+            if git push; then
+              echo "State saved."
+              exit 0
+            fi
+            echo "Push rejected (attempt $i); rebasing onto latest remote state..."
+            git fetch origin main
+            git rebase origin/main || { git rebase --abort; git checkout --ours data/state.json || true; }
+            sleep $((i * 5))
+          done
+          echo "::warning::Could not push state after retries; next run will re-check duplicates from remote state."
