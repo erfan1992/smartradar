@@ -1,6 +1,11 @@
 {
   "sent": {
-    "XRPUSD:SELL:2026-12-26T16:25:00+00:00": "2026-12-26T16:33:53.135540+00:00"
+    "XRPUSD:SELL:2026-12-26T16:25:00+00:00": "2026-12-26T16:33:53.135540+00:00",
+    "SOLUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:29.625190+00:00",
+    "BNBUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:31.309785+00:00",
+    "XRPUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:32.920460+00:00",
+    "DOGEUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:35.045961+00:00",
+    "LTCUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:36.753172+00:00"
   },
   "signals": [
     {
@@ -24,6 +29,121 @@
       "strategy": "confirmed_structure_breakout_v1",
       "signal_key": "XRPUSD:SELL:2026-12-26T16:25:00+00:00",
       "created_at": "2026-12-26T16:33:50.852039+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "SOLUSD",
+      "ticker": "SOL-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-27T11:50:00+00:00",
+      "entry_reference": 60.61000061,
+      "stop": 60.44821426,
+      "targets": [
+        60.77178696,
+        60.93357331,
+        61.09535967
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "SOLUSD:BUY:2026-12-27T11:50:00+00:00",
+      "created_at": "2026-12-27T11:58:27.450601+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "BNBUSD",
+      "ticker": "BNB-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-27T11:50:00+00:00",
+      "entry_reference": 470.79000854,
+      "stop": 469.83428955,
+      "targets": [
+        471.74572754,
+        472.70144653,
+        473.65716553
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "BNBUSD:BUY:2026-12-27T11:50:00+00:00",
+      "created_at": "2026-12-27T11:58:30.141077+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "XRPUSD",
+      "ticker": "XRP-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-27T11:50:00+00:00",
+      "entry_reference": 0.80839998,
+      "stop": 0.80640712,
+      "targets": [
+        0.81039283,
+        0.81238569,
+        0.81437854
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "XRPUSD:BUY:2026-12-27T11:50:00+00:00",
+      "created_at": "2026-12-27T11:58:31.849039+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "DOGEUSD",
+      "ticker": "DOGE-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-27T11:50:00+00:00",
+      "entry_reference": 0.04896,
+      "stop": 0.04882821,
+      "targets": [
+        0.04909179,
+        0.04922357,
+        0.04935536
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "DOGEUSD:BUY:2026-12-27T11:50:00+00:00",
+      "created_at": "2026-12-27T11:58:34.012522+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "LTCUSD",
+      "ticker": "LTC-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-27T11:50:00+00:00",
+      "entry_reference": 42.67200089,
+      "stop": 42.543646,
+      "targets": [
+        42.80035578,
+        42.92871067,
+        43.05706556
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 7,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "LTCUSD:BUY:2026-12-27T11:50:00+00:00",
+      "created_at": "2026-12-27T11:58:35.620841+00:00",
       "telegram_sent": true
     }
   ]
