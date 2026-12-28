@@ -1,0 +1,11 @@
+{
+  "created_at": "2026-12-28T08:16:52.998011+00:00",
+  "mode": "SHADOW_ONLY",
+  "duration_limit_seconds": 1800,
+  "stored_signal_records": 6,
+  "changes_proposed": 0,
+  "auto_merge": false,
+  "auto_deploy": false,
+  "note": "No candidate is promoted. Add a validated walk-forward evaluator before strategy tuning.",
+  "elapsed_seconds": 0.0
+}
