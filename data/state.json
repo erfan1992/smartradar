@@ -5,7 +5,11 @@
     "BNBUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:31.309785+00:00",
     "XRPUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:32.920460+00:00",
     "DOGEUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:35.045961+00:00",
-    "LTCUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:36.753172+00:00"
+    "LTCUSD:BUY:2026-12-27T11:50:00+00:00": "2026-12-27T11:58:36.753172+00:00",
+    "NAS100:BUY:2026-12-28T20:20:00+00:00": "2026-12-28T20:25:12.358405+00:00",
+    "SPX500:BUY:2026-12-28T20:20:00+00:00": "2026-12-28T20:25:14.099091+00:00",
+    "BTCUSD:BUY:2026-12-28T20:20:00+00:00": "2026-12-28T20:25:17.223430+00:00",
+    "ADAUSD:BUY:2026-12-28T20:20:00+00:00": "2026-12-28T20:25:21.359280+00:00"
   },
   "signals": [
     {
@@ -144,6 +148,98 @@
       "strategy": "confirmed_structure_breakout_v1",
       "signal_key": "LTCUSD:BUY:2026-12-27T11:50:00+00:00",
       "created_at": "2026-12-27T11:58:35.620841+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "NAS100",
+      "ticker": "^NDX",
+      "direction": "BUY",
+      "signal_time": "2026-12-28T20:20:00+00:00",
+      "entry_reference": 27912.5625,
+      "stop": 27890.73653739,
+      "targets": [
+        27934.38846261,
+        27956.21442522,
+        27978.04038783
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "NAS100:BUY:2026-12-28T20:20:00+00:00",
+      "created_at": "2026-12-28T20:25:10.185947+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "SPX500",
+      "ticker": "^GSPC",
+      "direction": "BUY",
+      "signal_time": "2026-12-28T20:20:00+00:00",
+      "entry_reference": 7422.08007812,
+      "stop": 7418.28189523,
+      "targets": [
+        7425.87826102,
+        7429.67644392,
+        7433.47462681
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "SPX500:BUY:2026-12-28T20:20:00+00:00",
+      "created_at": "2026-12-28T20:25:12.955605+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "BTCUSD",
+      "ticker": "BTC-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-28T20:20:00+00:00",
+      "entry_reference": 48734.21875,
+      "stop": 48637.73535156,
+      "targets": [
+        48830.70214844,
+        48927.18554688,
+        49023.66894531
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "BTCUSD:BUY:2026-12-28T20:20:00+00:00",
+      "created_at": "2026-12-28T20:25:16.248448+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "ADAUSD",
+      "ticker": "ADA-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-28T20:20:00+00:00",
+      "entry_reference": 0.12321,
+      "stop": 0.12281678,
+      "targets": [
+        0.12360321,
+        0.12399643,
+        0.12438964
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 8,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "ADAUSD:BUY:2026-12-28T20:20:00+00:00",
+      "created_at": "2026-12-28T20:25:20.356126+00:00",
       "telegram_sent": true
     }
   ]
