@@ -13,7 +13,10 @@
     "GBPUSD:SELL:2026-12-29T03:00:00+00:00": "2026-12-29T03:10:22.804126+00:00",
     "ADAUSD:BUY:2026-12-29T03:05:00+00:00": "2026-12-29T03:10:34.206744+00:00",
     "USDCAD:SELL:2026-12-31T01:15:00+00:00": "2026-12-31T01:23:28.823704+00:00",
-    "SOLUSD:SELL:2026-12-31T08:15:00+00:00": "2026-12-31T08:21:53.181301+00:00"
+    "SOLUSD:SELL:2026-12-31T08:15:00+00:00": "2026-12-31T08:21:53.181301+00:00",
+    "GBPUSD:BUY:2026-12-31T22:05:00+00:00": "2026-12-31T22:15:28.501750+00:00",
+    "SOLUSD:BUY:2026-12-31T22:10:00+00:00": "2026-12-31T22:15:38.318268+00:00",
+    "ADAUSD:BUY:2026-12-31T22:10:00+00:00": "2026-12-31T22:15:40.855564+00:00"
   },
   "signals": [
     {
@@ -336,6 +339,75 @@
       "strategy": "confirmed_structure_breakout_v1",
       "signal_key": "SOLUSD:SELL:2026-12-31T08:15:00+00:00",
       "created_at": "2026-12-31T08:21:50.415629+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "GBPUSD",
+      "ticker": "GBPUSD=X",
+      "direction": "BUY",
+      "signal_time": "2026-12-31T22:05:00+00:00",
+      "entry_reference": 1.26784492,
+      "stop": 1.26754051,
+      "targets": [
+        1.26814932,
+        1.26845373,
+        1.26875813
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 7,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "GBPUSD:BUY:2026-12-31T22:05:00+00:00",
+      "created_at": "2026-12-31T22:15:26.960723+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "SOLUSD",
+      "ticker": "SOL-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-31T22:10:00+00:00",
+      "entry_reference": 60.18999863,
+      "stop": 59.98107038,
+      "targets": [
+        60.39892687,
+        60.60785512,
+        60.81678336
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 7,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "SOLUSD:BUY:2026-12-31T22:10:00+00:00",
+      "created_at": "2026-12-31T22:15:37.528536+00:00",
+      "telegram_sent": true
+    },
+    {
+      "symbol": "ADAUSD",
+      "ticker": "ADA-USD",
+      "direction": "BUY",
+      "signal_time": "2026-12-31T22:10:00+00:00",
+      "entry_reference": 0.12441,
+      "stop": 0.12397179,
+      "targets": [
+        0.12484822,
+        0.12528643,
+        0.12572465
+      ],
+      "risk_reward": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "score": 7,
+      "strategy": "confirmed_structure_breakout_v1",
+      "signal_key": "ADAUSD:BUY:2026-12-31T22:10:00+00:00",
+      "created_at": "2026-12-31T22:15:40.124206+00:00",
       "telegram_sent": true
     }
   ]
